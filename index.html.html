@@ -1,0 +1,2525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SubliTienda | Suministros para Sublimación y Grabado Láser</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            deep: '#031326',
+                            mid: '#061A33',
+                            light: '#0A2540',
+                            brand: '#071D3A'
+                        },
+                        brand: {
+                            cyan: '#00AEEF',
+                            magenta: '#E6007E',
+                            yellow: '#FFD600',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .navy-header {
+            background: rgba(3, 19, 38, 0.96);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .hero-bg {
+            background: radial-gradient(circle at 50% 32%, #062140 0%, #03152A 54%, #021022 100%);
+        }
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(255, 255, 255, 0.36);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+        .glass-edge-card {
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 100%);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.26);
+        }
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+        }
+        .glass-edge-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+        .card-hover {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -10px rgba(3, 19, 38, 0.14);
+        }
+        .btn-brand-gradient {
+            background: linear-gradient(90deg, #00AEEF 0%, #E6007E 100%);
+        }
+        .btn-brand-gradient:hover {
+            filter: brightness(1.06);
+        }
+        .division-subli-bg {
+            background: linear-gradient(135deg, #061A33 0%, #0A2540 50%, #0077A8 100%);
+        }
+        .division-laser-bg {
+            background: linear-gradient(135deg, #031326 0%, #0A2540 58%, #8B6900 100%);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @keyframes slideInUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .toast-enter { animation: slideInUp 0.25s ease-out forwards; }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.35; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+        .sparkle { animation: twinkle 3.2s infinite ease-in-out; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER / NAVBAR (NAVY) ==================== -->
+    <header class="navy-header sticky top-0 z-40 border-b border-white/10 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20 gap-3">
+
+                <!-- Brand Logo (SVG + Custom Uploaded Brand Image Support) -->
+                <div class="flex items-center gap-2.5 cursor-pointer flex-shrink-0" onclick="switchView('store')">
+                    <img id="header-brand-img" src="" alt="SubliTienda Logo" class="hidden h-11 md:h-12 w-auto max-w-[140px] object-contain rounded-lg bg-navy-deep/60 p-0.5 border border-white/10">
+                    <svg id="header-brand-svg" class="w-10 h-10 md:w-12 md:h-12 flex-shrink-0" viewBox="0 0 140 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo SubliTienda">
+                        <defs>
+                            <linearGradient id="ribbonCMYK" x1="10" y1="70" x2="120" y2="25" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#00AEEF"/>
+                                <stop offset="45%" stop-color="#E6007E"/>
+                                <stop offset="80%" stop-color="#FFD600"/>
+                                <stop offset="100%" stop-color="#00AEEF"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M64 40 C64 16, 98 16, 98 40" stroke="#E6007E" stroke-width="7.5" stroke-linecap="round"/>
+                        <path d="M56 86 C56 94, 61 98, 70 98 L108 98 C116 98, 119 93, 117 84 L107 40 C106 34, 101 30, 94 30" stroke="url(#ribbonCMYK)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M14 60 C30 60, 38 26, 55 28 C69 30, 65 72, 82 55 C91 46, 96 30, 108 35" stroke="#00AEEF" stroke-width="9" stroke-linecap="round"/>
+                        <path d="M19 64 C35 64, 42 33, 57 35 C71 37, 67 76, 84 60 C93 51, 97 35, 108 39" stroke="#E6007E" stroke-width="7.5" stroke-linecap="round"/>
+                        <path d="M24 68 C40 68, 46 40, 60 42 C72 44, 69 80, 86 64 C94 56, 98 40, 108 43" stroke="#FFD600" stroke-width="6.5" stroke-linecap="round"/>
+                        <path d="M30 73 C45 73, 50 48, 63 50 C74 52, 72 84, 88 68 C95 61, 100 46, 109 46" stroke="#071D3A" stroke-width="5.5" stroke-linecap="round"/>
+                    </svg>
+                    <div class="leading-none">
+                        <div class="font-display font-black text-lg sm:text-xl md:text-2xl tracking-tight text-white flex items-baseline">
+                            <span>SUBL</span>
+                            <span class="relative inline-block text-white mx-[0.5px]">ı<span class="absolute left-1/2 -translate-x-1/2 -top-[0.04em] w-[0.22em] h-[0.22em] rounded-full bg-brand-magenta"></span></span>
+                            <span class="text-brand-cyan">T</span>
+                            <span class="relative inline-block text-brand-cyan mx-[0.5px]">ı<span class="absolute left-1/2 -translate-x-1/2 -top-[0.04em] w-[0.22em] h-[0.22em] rounded-full bg-brand-magenta"></span></span>
+                            <span class="text-brand-cyan">ENDA</span>
+                        </div>
+                        <p class="text-[8.5px] md:text-[9.5px] font-semibold tracking-[0.14em] text-slate-300 uppercase mt-0.5 hidden sm:block">Sublimación y Grabado Láser</p>
+                    </div>
+                </div>
+
+                <!-- Private Admin Controls (ONLY visible when admin session is unlocked) -->
+                <nav id="admin-header-nav" class="hidden items-center bg-white/10 p-1 rounded-xl border border-brand-yellow/40">
+                    <button id="nav-store-btn" onclick="switchView('store')" class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-white/80 hover:text-white hover:bg-white/10">
+                        <i class="fa-solid fa-store"></i>
+                        <span>Tienda</span>
+                    </button>
+                    <button id="nav-admin-btn" onclick="switchView('admin')" class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-brand-yellow text-navy-deep shadow-md">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span class="hidden sm:inline">Panel</span> Admin
+                    </button>
+                    <button onclick="lockAdminSession()" class="ml-1 px-2.5 py-2 rounded-lg text-xs font-bold text-pink-200 hover:bg-brand-magenta hover:text-white transition-colors" title="Cerrar sesión admin">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </nav>
+
+                <!-- Right Actions: Rate Badge & Cart -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="hidden lg:flex items-center gap-1.5 bg-white/10 border border-brand-yellow/40 text-brand-yellow px-3 py-1.5 rounded-full text-xs font-bold">
+                        <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                        <span>1 $ = <span id="header-rate">60.00</span> Bs.</span>
+                    </div>
+
+                    <button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-brand-magenta hover:brightness-110 text-white px-3 sm:px-4 py-2.5 rounded-xl font-bold text-sm transition-all shadow-md active:scale-95">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="hidden sm:inline">Carrito</span>
+                        <span id="cart-badge" class="absolute -top-2 -right-2 bg-brand-yellow text-navy-deep text-[11px] font-black w-5 h-5 rounded-full flex items-center justify-center shadow ring-2 ring-navy-deep">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== VISTA 1: TIENDA (CLIENTE) ==================== -->
+    <main id="store-view" class="flex-1 w-full">
+
+        <!-- HERO BANNER -->
+        <section class="hero-bg relative overflow-hidden border-b-4 border-brand-cyan/60 min-h-[470px] sm:min-h-[540px] flex items-center">
+            <!-- Flowing CMYK Corner Ribbons (Top Left) -->
+            <svg class="absolute top-0 left-0 w-72 sm:w-[460px] h-72 sm:h-[360px] opacity-95 pointer-events-none" viewBox="0 0 460 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="tlCyan" x1="0" y1="120" x2="360" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#00AEEF"/>
+                        <stop offset="100%" stop-color="#062140" stop-opacity="0.25"/>
+                    </linearGradient>
+                    <linearGradient id="tlMagenta" x1="0" y1="180" x2="380" y2="20" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#E6007E"/>
+                        <stop offset="100%" stop-color="#4B0D3A" stop-opacity="0.35"/>
+                    </linearGradient>
+                    <linearGradient id="tlYellow" x1="0" y1="220" x2="260" y2="40" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FFD600"/>
+                        <stop offset="100%" stop-color="#C88200" stop-opacity="0.25"/>
+                    </linearGradient>
+                </defs>
+                <path d="M-40 120 C75 110, 145 35, 250 22 C330 12, 390 -20, 440 -50" stroke="url(#tlCyan)" stroke-width="46" stroke-linecap="round"/>
+                <path d="M-40 162 C90 150, 155 72, 265 55 C340 42, 405 10, 455 -20" stroke="url(#tlMagenta)" stroke-width="34" stroke-linecap="round"/>
+                <path d="M-40 202 C95 186, 165 106, 265 86 C320 74, 370 50, 420 22" stroke="url(#tlYellow)" stroke-width="22" stroke-linecap="round"/>
+                <path d="M-30 92 C60 80, 120 12, 210 -10" stroke="#03152A" stroke-width="18" stroke-linecap="round" opacity="0.65"/>
+            </svg>
+
+            <!-- Flowing CMYK Corner Ribbons (Bottom Right) -->
+            <svg class="absolute bottom-0 right-0 w-80 sm:w-[520px] h-72 sm:h-[360px] opacity-95 pointer-events-none" viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="brYellow" x1="120" y1="360" x2="520" y2="90" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FFD600" stop-opacity="0.1"/>
+                        <stop offset="55%" stop-color="#FFD600"/>
+                        <stop offset="100%" stop-color="#E69D00"/>
+                    </linearGradient>
+                    <linearGradient id="brMagenta" x1="100" y1="370" x2="540" y2="115" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#062140" stop-opacity="0.3"/>
+                        <stop offset="55%" stop-color="#E6007E"/>
+                        <stop offset="100%" stop-color="#FF2A9D"/>
+                    </linearGradient>
+                    <linearGradient id="brCyan" x1="120" y1="380" x2="540" y2="145" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#021022" stop-opacity="0.4"/>
+                        <stop offset="50%" stop-color="#00AEEF"/>
+                        <stop offset="100%" stop-color="#29C7FF"/>
+                    </linearGradient>
+                </defs>
+                <path d="M55 375 C160 270, 265 255, 365 182 C430 135, 470 75, 540 42" stroke="url(#brYellow)" stroke-width="28" stroke-linecap="round"/>
+                <path d="M90 385 C195 285, 295 270, 392 198 C452 152, 490 95, 550 66" stroke="url(#brMagenta)" stroke-width="34" stroke-linecap="round"/>
+                <path d="M135 395 C235 302, 332 288, 424 220 C478 180, 512 130, 560 104" stroke="url(#brCyan)" stroke-width="40" stroke-linecap="round"/>
+            </svg>
+
+            <!-- Translucent Glassmorphism Vertical/Diagonal Panels (Left & Bottom Right) -->
+            <div class="hidden sm:block absolute top-0 left-0 w-16 md:w-24 h-64 md:h-80 rounded-br-3xl glass-edge-card pointer-events-none"></div>
+            <div class="hidden sm:block absolute bottom-0 left-0 w-14 md:w-20 h-32 md:h-40 rounded-tr-3xl glass-edge-card -skew-y-12 origin-bottom-left pointer-events-none"></div>
+            <div class="hidden sm:block absolute bottom-0 right-0 w-16 md:w-24 h-52 md:h-72 rounded-tl-3xl glass-edge-card pointer-events-none"></div>
+
+            <!-- Subtle 4-Point Sparkles (White & Soft Yellow) -->
+            <svg class="sparkle absolute top-16 left-[18%] w-5 h-5 text-white/90 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 1C12.7 7.2 16.8 11.3 23 12C16.8 12.7 12.7 16.8 12 23C11.3 16.8 7.2 12.7 1 12C7.2 11.3 11.3 7.2 12 1Z"/>
+            </svg>
+            <svg class="sparkle absolute bottom-24 left-[15%] w-6 h-6 text-white/80 pointer-events-none" style="animation-delay: 1.4s;" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 1C12.7 7.2 16.8 11.3 23 12C16.8 12.7 12.7 16.8 12 23C11.3 16.8 7.2 12.7 1 12C7.2 11.3 11.3 7.2 12 1Z"/>
+            </svg>
+            <svg class="sparkle absolute top-28 right-[16%] w-4 h-4 text-yellow-200 pointer-events-none" style="animation-delay: 0.7s;" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 1C12.7 7.2 16.8 11.3 23 12C16.8 12.7 12.7 16.8 12 23C11.3 16.8 7.2 12.7 1 12C7.2 11.3 11.3 7.2 12 1Z"/>
+            </svg>
+            <svg class="sparkle absolute bottom-32 right-[18%] w-5 h-5 text-brand-yellow pointer-events-none" style="animation-delay: 1.9s;" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 1C12.7 7.2 16.8 11.3 23 12C16.8 12.7 12.7 16.8 12 23C11.3 16.8 7.2 12.7 1 12C7.2 11.3 11.3 7.2 12 1Z"/>
+            </svg>
+            <div class="w-1.5 h-1.5 rounded-full bg-cyan-200/80 absolute top-24 left-[12%] pointer-events-none"></div>
+            <div class="w-1.5 h-1.5 rounded-full bg-white/70 absolute bottom-40 left-[11%] pointer-events-none"></div>
+            <div class="w-1.5 h-1.5 rounded-full bg-white/60 absolute bottom-20 right-[26%] pointer-events-none"></div>
+
+            <!-- Hero Central Content -->
+            <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 w-full text-center flex flex-col items-center">
+                <!-- Custom Uploaded Brand Logo/Poster (if set in Admin) -->
+                <div id="hero-custom-logo-wrap" class="hidden mb-4">
+                    <img id="hero-custom-logo-img" src="" alt="Afiche SubliTienda" class="max-h-36 sm:max-h-44 w-auto object-contain rounded-2xl shadow-[0_14px_32px_rgba(0,0,0,0.45)] border border-white/20">
+                </div>
+
+                <!-- Default Faithful SVG Logo Composition -->
+                <div id="hero-default-logo-wrap" class="flex flex-col items-center">
+                    <svg class="w-32 h-24 sm:w-40 sm:h-32 drop-shadow-[0_12px_28px_rgba(0,174,239,0.28)] mb-4" viewBox="0 0 150 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Bolsa SubliTienda CMYK">
+                        <defs>
+                            <linearGradient id="heroBagBottom" x1="56" y1="30" x2="122" y2="98" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FFD600"/>
+                                <stop offset="48%" stop-color="#E6007E"/>
+                                <stop offset="100%" stop-color="#00AEEF"/>
+                            </linearGradient>
+                            <linearGradient id="heroBagHandle" x1="68" y1="12" x2="108" y2="44" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#E6007E"/>
+                                <stop offset="100%" stop-color="#3B6998"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Handle -->
+                        <path d="M68 42 C68 14, 106 14, 106 42" stroke="url(#heroBagHandle)" stroke-width="7.5" stroke-linecap="round"/>
+                        <!-- Dark navy bag outline / body -->
+                        <path d="M60 88 C60 95, 65 99, 74 99 L114 99 C122 99, 125 94, 123 85 L113 41 C112 35, 107 31, 100 31" stroke="#071D3A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M60 88 C60 95, 65 99, 74 99 L114 99 C122 99, 125 94, 123 85 L113 41 C112 35, 107 31, 100 31" stroke="url(#heroBagBottom)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Flowing CMYK ribbon across the bag -->
+                        <path d="M14 62 C32 62, 41 26, 58 28 C73 30, 69 74, 86 57 C95 48, 101 31, 114 36" stroke="#00AEEF" stroke-width="9.5" stroke-linecap="round"/>
+                        <path d="M19 66 C37 66, 45 33, 60 35 C75 37, 71 78, 88 62 C97 53, 102 36, 114 40" stroke="#E6007E" stroke-width="8" stroke-linecap="round"/>
+                        <path d="M25 70 C43 70, 50 40, 64 42 C76 44, 73 82, 90 66 C99 58, 103 41, 114 44" stroke="#FFD600" stroke-width="7" stroke-linecap="round"/>
+                        <path d="M31 75 C48 75, 54 48, 67 50 C78 52, 76 86, 92 70 C100 63, 104 47, 115 47" stroke="#071D3A" stroke-width="6" stroke-linecap="round"/>
+                    </svg>
+
+                    <p class="font-display font-extrabold text-white text-xl sm:text-3xl md:text-[2.15rem] tracking-[0.14em] uppercase leading-tight">
+                        BIENVENIDOS A
+                    </p>
+
+                    <h1 class="font-display font-black text-5xl sm:text-7xl md:text-[5.2rem] tracking-tight leading-none mt-1 flex items-baseline justify-center select-none">
+                        <span class="text-white">SUBL</span>
+                        <span class="relative inline-block text-white mx-[1px]">
+                            ı
+                            <span class="absolute left-1/2 -translate-x-1/2 -top-[0.04em] w-[0.23em] h-[0.23em] rounded-full bg-brand-magenta shadow-[0_0_12px_#E6007E]"></span>
+                        </span>
+                        <span class="text-brand-cyan">T</span>
+                        <span class="relative inline-block text-brand-cyan mx-[1px]">
+                            ı
+                            <span class="absolute left-1/2 -translate-x-1/2 -top-[0.04em] w-[0.23em] h-[0.23em] rounded-full bg-brand-magenta shadow-[0_0_12px_#E6007E]"></span>
+                        </span>
+                        <span class="text-brand-cyan">ENDA</span>
+                    </h1>
+
+                    <p class="font-display font-bold text-white text-xs sm:text-sm md:text-[1.02rem] tracking-[0.16em] uppercase mt-3">
+                        SUMINISTROS PARA SUBLIMACIÓN Y GRABADO LÁSER
+                    </p>
+                </div>
+
+                <div class="glass-pill mt-7 px-6 sm:px-9 py-2.5 sm:py-3 rounded-full text-white font-display font-bold text-xs sm:text-sm md:text-[0.95rem] tracking-[0.12em] uppercase">
+                    TODO LO QUE NECESITAS PARA CREAR
+                </div>
+
+                <p class="mt-9 sm:mt-11 text-[11px] sm:text-xs md:text-sm font-bold tracking-[0.2em] uppercase text-white/95">
+                    DISPONIBILIDAD INMEDIATA &bull; MAYOR Y DETAL
+                </p>
+            </div>
+        </section>
+
+        <!-- DOS GRANDES MUNDOS: SUBLIMACIÓN Y GRABADO LÁSER -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div onclick="selectSection('sublimacion', true)" class="cursor-pointer group relative overflow-hidden rounded-2xl division-subli-bg p-6 sm:p-7 text-white shadow-xl border border-white/15 transition-all hover:scale-[1.01]">
+                    <div class="absolute -right-8 -bottom-8 w-36 h-36 bg-brand-cyan/30 rounded-full blur-2xl group-hover:scale-125 transition-transform"></div>
+                    <div class="relative z-10 flex items-center justify-between gap-4">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 bg-brand-magenta/90 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider mb-2.5 shadow">
+                                <i class="fa-solid fa-palette"></i> Full Color HD
+                            </span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-black tracking-tight">Sublimación</h3>
+                            <p class="text-cyan-100/90 text-xs sm:text-sm mt-1 max-w-xs">Tazas y termos, textiles, planchas e insumos, papel y tintas de alta vivacidad.</p>
+                        </div>
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/15 border border-white/25 backdrop-blur-sm flex items-center justify-center text-3xl sm:text-4xl text-brand-cyan shadow-inner flex-shrink-0 group-hover:rotate-6 transition-transform">
+                            <i class="fa-solid fa-mug-hot"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div onclick="selectSection('laser', true)" class="cursor-pointer group relative overflow-hidden rounded-2xl division-laser-bg p-6 sm:p-7 text-white shadow-xl border border-brand-yellow/25 transition-all hover:scale-[1.01]">
+                    <div class="absolute -right-8 -bottom-8 w-36 h-36 bg-brand-yellow/25 rounded-full blur-2xl group-hover:scale-125 transition-transform"></div>
+                    <div class="relative z-10 flex items-center justify-between gap-4">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 bg-brand-yellow text-navy-deep px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider mb-2.5 shadow">
+                                <i class="fa-solid fa-bolt"></i> Alta Precisión
+                            </span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-black tracking-tight">Grabado Láser</h3>
+                            <p class="text-amber-100/90 text-xs sm:text-sm mt-1 max-w-xs">Madera y MDF, acrílicos, termos metálicos, llaveros y placas corporativas.</p>
+                        </div>
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-brand-yellow/15 border border-brand-yellow/40 backdrop-blur-sm flex items-center justify-center text-3xl sm:text-4xl text-brand-yellow shadow-inner flex-shrink-0 group-hover:-rotate-6 transition-transform">
+                            <i class="fa-solid fa-gem"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Barra de Filtros, Categorías y Buscador -->
+        <section id="catalogo-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0">
+                        <button onclick="selectSection('all')" id="sec-all" class="sec-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold transition-all bg-navy-mid text-white shadow-sm">
+                            <i class="fa-solid fa-border-all mr-1.5"></i> Todos
+                        </button>
+                        <button onclick="selectSection('sublimacion')" id="sec-sublimacion" class="sec-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold transition-all bg-cyan-50 text-cyan-800 hover:bg-cyan-100 border border-cyan-200">
+                            <i class="fa-solid fa-palette mr-1.5 text-brand-cyan"></i> Sublimación
+                        </button>
+                        <button onclick="selectSection('laser')" id="sec-laser" class="sec-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold transition-all bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-300">
+                            <i class="fa-solid fa-bolt mr-1.5 text-amber-600"></i> Grabado Láser
+                        </button>
+                    </div>
+
+                    <div class="relative w-full md:w-80">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" id="store-search" oninput="renderStore()" placeholder="Buscar producto o característica..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:bg-white transition-all">
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2 border-t border-slate-100">
+                    <span class="text-xs font-bold text-navy-light uppercase tracking-wider mr-1 flex-shrink-0">Categoría:</span>
+                    <div id="category-pills" class="flex items-center gap-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grid de Productos -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-2">
+            <div class="flex items-center justify-between mb-4">
+                <p id="products-count-label" class="text-sm font-semibold text-slate-500">Mostrando productos...</p>
+                <div class="lg:hidden text-xs font-bold text-navy-deep bg-brand-yellow/25 border border-brand-yellow/60 px-3 py-1 rounded-full">
+                    Tasa: <span id="mobile-rate">60.00</span> Bs./$
+                </div>
+            </div>
+
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+            <!-- Empty State -->
+            <div id="store-empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300 mt-4">
+                <div class="w-16 h-16 mx-auto bg-slate-100 rounded-full flex items-center justify-center text-slate-400 text-2xl mb-3">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <h3 class="text-lg font-bold text-navy-mid">No se encontraron productos</h3>
+                <p class="text-sm text-slate-500 mt-1">Intenta cambiar la categoría o el término de búsqueda.</p>
+                <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 bg-navy-mid text-white rounded-xl text-sm font-bold hover:bg-navy-light transition-colors">
+                    Limpiar filtros
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== VISTA 2: PANEL DE ADMINISTRACIÓN ==================== -->
+    <main id="admin-view" class="hidden flex-1 w-full bg-slate-100 pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+
+            <!-- Admin Header -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-black text-navy-deep">Panel de Control Privado</h2>
+                    <p class="text-sm text-slate-500">Gestiona catálogo, precios detal/mayor, logo/afiche, tasa de cambio, respaldos JSON y ventas.</p>
+                    <div id="cloud-sync-badge" class="inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700 border border-slate-300">
+                        <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                        <span id="cloud-sync-text">Conectando a la nube...</span>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
+                    <button onclick="exportBackupJson()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-navy-deep border border-slate-300 transition-colors">
+                        <i class="fa-solid fa-download mr-1"></i> Exportar JSON
+                    </button>
+                    <label class="cursor-pointer px-3.5 py-2 rounded-xl text-xs font-bold bg-cyan-50 hover:bg-cyan-100 text-cyan-900 border border-cyan-300 transition-colors">
+                        <i class="fa-solid fa-upload mr-1"></i> Importar JSON
+                        <input type="file" accept="application/json" onchange="importBackupJson(event)" class="hidden">
+                    </label>
+                    <button onclick="requestResetDemoData()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition-colors">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> Restablecer ejemplo
+                    </button>
+                </div>
+            </div>
+
+            <!-- Persistence & Sync Info Banner -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+                <div class="flex items-start gap-3 text-xs text-slate-600 leading-relaxed">
+                    <i class="fa-solid fa-cloud-arrow-up text-brand-cyan text-lg mt-0.5 flex-shrink-0"></i>
+                    <div>
+                        <p class="font-bold text-navy-deep">Sincronización en la nube en tiempo real</p>
+                        <p>Todos los cambios (productos, precios en $ y Bs., fotos, tasa, logo y ventas) se guardan en la nube y se sincronizan automáticamente en cualquier navegador o dispositivo. También puedes exportar/importar un respaldo JSON cuando lo desees.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4 border-l-4 border-l-brand-cyan">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-50 text-brand-cyan flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-dollar-sign"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Ventas Totales ($)</p>
+                        <p id="kpi-sales-usd" class="font-display text-xl font-black text-navy-deep">$0.00</p>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4 border-l-4 border-l-emerald-500">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-coins"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Ventas Totales (Bs.)</p>
+                        <p id="kpi-sales-bs" class="font-display text-xl font-black text-navy-deep">Bs. 0.00</p>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4 border-l-4 border-l-brand-magenta">
+                    <div class="w-12 h-12 rounded-xl bg-pink-50 text-brand-magenta flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Pedidos Totales</p>
+                        <p id="kpi-orders-count" class="font-display text-2xl font-black text-navy-deep">0</p>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4 border-l-4 border-l-brand-yellow">
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Productos Activos</p>
+                        <p id="kpi-products-count" class="font-display text-2xl font-black text-navy-deep">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gestión de Tasa de Cambio Global -->
+            <div class="bg-navy-mid text-white rounded-2xl border border-navy-light shadow-md p-5">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-brand-yellow/20 border border-brand-yellow/40 text-brand-yellow flex items-center justify-center flex-shrink-0 mt-0.5 text-lg">
+                            <i class="fa-solid fa-money-bill-transfer"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-white">Tasa de Cambio Global ($ &rarr; Bs.)</h3>
+                            <p class="text-xs text-slate-300 mt-0.5">Actualiza la tasa referencial. Puedes recalcular automáticamente los precios en Bs. (detal y mayor) o mantenerlos manuales.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="flex items-center bg-white rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-brand-yellow">
+                            <span class="px-3 text-sm font-bold text-slate-500 bg-slate-100 border-r border-slate-200 py-2">1 $ =</span>
+                            <input type="number" step="0.01" min="0.01" id="admin-rate-input" class="w-28 px-3 py-2 text-sm font-black text-navy-deep bg-transparent focus:outline-none">
+                            <span class="px-3 text-sm font-bold text-slate-500 py-2">Bs.</span>
+                        </div>
+                        <button onclick="saveExchangeRate(false)" class="px-4 py-2 bg-brand-cyan hover:brightness-110 text-navy-deep rounded-xl text-sm font-bold transition-all">
+                            Guardar Tasa
+                        </button>
+                        <button onclick="saveExchangeRate(true)" class="px-4 py-2 bg-brand-yellow hover:brightness-105 text-navy-deep rounded-xl text-sm font-bold transition-all">
+                            <i class="fa-solid fa-rotate mr-1"></i> Recalcular todos los Bs.
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Identidad Visual (Logo/Afiche) y Seguridad PIN -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <!-- Logo / Afiche Personalizado -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-display font-bold text-navy-deep flex items-center gap-2">
+                            <i class="fa-solid fa-image text-brand-magenta"></i> Logo / Afiche de Marca
+                        </h3>
+                        <button onclick="resetBrandLogo()" class="text-xs font-bold text-slate-500 hover:text-brand-magenta">Usar SVG original</button>
+                    </div>
+                    <p class="text-xs text-slate-500">Sube la imagen exacta del logo o afiche desde tu dispositivo para mostrarla en el encabezado y el hero de la tienda.</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-20 h-20 rounded-xl bg-navy-deep border border-slate-200 flex items-center justify-center overflow-hidden flex-shrink-0">
+                            <img id="admin-logo-preview" src="" alt="Preview Logo" class="hidden w-full h-full object-contain">
+                            <i id="admin-logo-placeholder" class="fa-solid fa-wand-magic-sparkles text-brand-cyan text-2xl"></i>
+                        </div>
+                        <div class="flex-1 space-y-2">
+                            <input type="file" id="admin-logo-file" accept="image/*" onchange="handleBrandLogoUpload(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-navy-mid file:text-white hover:file:bg-navy-light cursor-pointer">
+                            <p class="text-[11px] text-slate-400">Se guarda en este navegador (localStorage).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PIN / Contraseña del Panel Admin -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+                    <h3 class="font-display font-bold text-navy-deep flex items-center gap-2">
+                        <i class="fa-solid fa-lock text-brand-cyan"></i> PIN de Acceso al Panel Admin
+                    </h3>
+                    <p class="text-xs text-slate-500">Configura el PIN/contraseña requerido al entrar por <code class="bg-slate-100 px-1.5 py-0.5 rounded">#admin</code>, <code class="bg-slate-100 px-1.5 py-0.5 rounded">?admin=1</code> o <code class="bg-slate-100 px-1.5 py-0.5 rounded">Ctrl+Alt+A</code>.</p>
+                    <div class="flex items-center gap-2.5">
+                        <input type="password" id="admin-new-pin" placeholder="Nuevo PIN (ej. 2026)" class="flex-1 px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold focus:outline-none focus:ring-2 focus:ring-brand-cyan">
+                        <button onclick="saveAdminPin()" class="px-4 py-2.5 rounded-xl bg-navy-mid hover:bg-navy-light text-white text-sm font-bold transition-colors">
+                            Actualizar PIN
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Tabs: Productos vs Ventas -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="flex border-b border-slate-200 bg-slate-50 px-4 pt-3 gap-2">
+                    <button id="tab-products-btn" onclick="switchAdminTab('products')" class="px-5 py-2.5 text-sm font-bold rounded-t-xl border-b-2 border-brand-cyan text-navy-deep bg-white">
+                        <i class="fa-solid fa-tags mr-2 text-brand-cyan"></i> Catálogo de Productos
+                    </button>
+                    <button id="tab-orders-btn" onclick="switchAdminTab('orders')" class="px-5 py-2.5 text-sm font-bold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-navy-deep">
+                        <i class="fa-solid fa-receipt mr-2 text-brand-magenta"></i> Registro de Ventas
+                    </button>
+                </div>
+
+                <!-- TAB 1: Catálogo CRUD -->
+                <div id="admin-products-tab" class="p-4 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <input type="text" id="admin-product-search" oninput="renderAdminProducts()" placeholder="Filtrar productos por nombre o categoría..." class="w-full sm:w-80 px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan">
+                        <span class="text-xs text-slate-500 font-medium">Los cambios y fotos se guardan en localStorage.</span>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-navy-mid text-white text-xs uppercase tracking-wider">
+                                    <th class="py-3 px-4 font-bold">Producto</th>
+                                    <th class="py-3 px-4 font-bold">División / Categoría</th>
+                                    <th class="py-3 px-4 font-bold text-right">Detal ($ / Bs.)</th>
+                                    <th class="py-3 px-4 font-bold text-right">Mayor ($ / Bs.)</th>
+                                    <th class="py-3 px-4 font-bold text-center">Stock</th>
+                                    <th class="py-3 px-4 font-bold text-right">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-products-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- TAB 2: Registro de Ventas -->
+                <div id="admin-orders-tab" class="hidden p-4 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <p class="text-xs text-slate-500 font-medium">Administra estados o elimina registros de ventas individuales o del historial completo.</p>
+                        <button id="clear-all-orders-btn" onclick="requestClearAllOrders()" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-pink-50 hover:bg-brand-magenta text-brand-magenta hover:text-white border border-pink-200 transition-colors">
+                            <i class="fa-solid fa-trash-can mr-1"></i> Vaciar historial de ventas
+                        </button>
+                    </div>
+                    <div id="admin-orders-container" class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-navy-mid text-white text-xs uppercase tracking-wider">
+                                    <th class="py-3 px-4 font-bold">ID / Fecha</th>
+                                    <th class="py-3 px-4 font-bold">Cliente / Entrega</th>
+                                    <th class="py-3 px-4 font-bold">Productos</th>
+                                    <th class="py-3 px-4 font-bold">Pago</th>
+                                    <th class="py-3 px-4 font-bold text-right">Total ($ / Bs.)</th>
+                                    <th class="py-3 px-4 font-bold text-center">Estado</th>
+                                    <th class="py-3 px-4 font-bold text-right">Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-orders-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+                        </table>
+                    </div>
+                    <div id="admin-orders-empty" class="hidden text-center py-12">
+                        <i class="fa-solid fa-receipt text-4xl text-slate-300 mb-3"></i>
+                        <p class="text-navy-deep font-bold">Aún no hay ventas registradas</p>
+                        <p class="text-xs text-slate-400 mt-1">Cuando un cliente realice un pedido en la tienda, aparecerá aquí.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== MODAL: LOGIN PIN ADMIN ==================== -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-deep/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 animate-[slideInUp_0.2s_ease-out]">
+            <div class="text-center mb-4">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-navy-mid text-brand-yellow flex items-center justify-center text-2xl mb-3 shadow">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="font-display font-black text-xl text-navy-deep">Acceso Administrativo</h3>
+                <p class="text-xs text-slate-500 mt-1">Ingresa el PIN de seguridad para gestionar SubliTienda.</p>
+            </div>
+            <form onsubmit="submitAdminLogin(event)" class="space-y-4">
+                <input type="password" id="admin-login-pin" required placeholder="PIN de acceso" class="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-center text-lg font-black tracking-widest focus:outline-none focus:ring-2 focus:ring-brand-cyan">
+                <div class="flex items-center gap-2.5">
+                    <button type="button" onclick="closeAdminLoginModal()" class="flex-1 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl text-sm font-bold btn-brand-gradient text-white shadow">
+                        Entrar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: DETALLE DE PRODUCTO ==================== -->
+    <div id="product-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-deep/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 animate-[slideInUp_0.2s_ease-out]">
+            <div class="grid grid-cols-1 md:grid-cols-2">
+                <div class="relative bg-slate-100 min-h-[250px] flex items-center justify-center p-6">
+                    <img id="detail-img" src="" alt="Producto" class="w-full h-60 object-cover rounded-2xl shadow-sm hidden">
+                    <div id="detail-icon-fallback" class="w-32 h-32 rounded-3xl flex items-center justify-center text-6xl shadow-inner"></div>
+                    <span id="detail-section-badge" class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold shadow-sm"></span>
+                </div>
+                <div class="p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <span id="detail-category" class="text-xs font-bold uppercase tracking-wider text-slate-400"></span>
+                            <button onclick="closeProductDetail()" class="text-slate-400 hover:text-navy-deep w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center">
+                                <i class="fa-solid fa-xmark text-lg"></i>
+                            </button>
+                        </div>
+                        <h3 id="detail-title" class="font-display text-xl font-black text-navy-deep mt-1"></h3>
+
+                        <!-- Precios Detal -->
+                        <div class="flex items-baseline gap-3 mt-3">
+                            <span id="detail-price-usd" class="font-display text-3xl font-black text-navy-deep"></span>
+                            <span id="detail-price-bs" class="text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-lg"></span>
+                        </div>
+
+                        <!-- Caja de Precio al Mayor -->
+                        <div id="detail-wholesale-box" class="mt-3 p-3 rounded-2xl bg-amber-50 border border-amber-200">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-black uppercase tracking-wider text-amber-800">
+                                    <i class="fa-solid fa-tags mr-1 text-brand-magenta"></i> Precio al Mayor
+                                </span>
+                                <span id="detail-wholesale-save-badge" class="text-[11px] font-black bg-brand-magenta text-white px-2 py-0.5 rounded-full"></span>
+                            </div>
+                            <div class="flex items-baseline gap-2 mt-1">
+                                <span id="detail-wholesale-usd" class="font-display font-black text-lg text-navy-deep"></span>
+                                <span id="detail-wholesale-bs" class="text-xs font-bold text-emerald-700"></span>
+                            </div>
+                            <p id="detail-wholesale-min" class="text-xs font-semibold text-amber-900 mt-0.5"></p>
+                        </div>
+
+                        <div class="mt-3 pt-3 border-t border-slate-100">
+                            <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Características</h4>
+                            <p id="detail-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+                        </div>
+
+                        <p class="text-xs text-slate-500 mt-2"><i class="fa-solid fa-cubes mr-1 text-brand-cyan"></i> Stock disponible: <span id="detail-stock" class="font-bold text-navy-deep"></span> unidades</p>
+                    </div>
+
+                    <div class="mt-5 flex items-center gap-3">
+                        <div class="flex items-center border border-slate-200 rounded-xl bg-slate-50">
+                            <button onclick="changeDetailQty(-1)" class="w-10 h-11 flex items-center justify-center text-slate-600 hover:text-navy-deep font-bold">-</button>
+                            <input id="detail-qty" type="number" value="1" min="1" class="w-10 text-center bg-transparent font-bold text-sm focus:outline-none" readonly>
+                            <button onclick="changeDetailQty(1)" class="w-10 h-11 flex items-center justify-center text-slate-600 hover:text-navy-deep font-bold">+</button>
+                        </div>
+                        <button id="detail-add-btn" class="flex-1 btn-brand-gradient text-white py-3 rounded-xl font-bold text-sm shadow-md transition-all active:scale-95 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> Agregar al carrito
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: AGREGAR / EDITAR PRODUCTO (ADMIN) ==================== -->
+    <div id="product-form-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-deep/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div class="sticky top-0 bg-navy-mid text-white px-6 py-4 flex items-center justify-between z-10">
+                <h3 id="form-modal-title" class="font-display text-lg font-extrabold">Agregar Producto</h3>
+                <button onclick="closeProductModal()" class="text-white/70 hover:text-white w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form id="product-form" onsubmit="saveProduct(event)" class="p-6 space-y-5">
+                <input type="hidden" id="prod-id">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Nombre del Producto *</label>
+                        <input type="text" id="prod-name" required placeholder="Ej: Taza Blanca AAA 11oz" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:bg-white">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">División *</label>
+                        <select id="prod-section" onchange="updateFormCategories()" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:bg-white">
+                            <option value="sublimacion">Sublimación</option>
+                            <option value="laser">Grabado Láser</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Categoría *</label>
+                        <input type="text" id="prod-category" list="category-suggestions" required placeholder="Ej: Tazas y Termos, Madera y MDF..." class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:bg-white">
+                        <datalist id="category-suggestions"></datalist>
+                    </div>
+                </div>
+
+                <!-- Precios Detal -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-navy-deep uppercase tracking-wider">Precios al Detal (Ajustables)</span>
+                        <button type="button" onclick="autoCalcBs()" class="text-xs font-bold text-navy-deep bg-brand-yellow hover:brightness-105 px-3 py-1 rounded-lg transition-all shadow-sm">
+                            <i class="fa-solid fa-calculator mr-1"></i> Calcular Bs. (Tasa <span id="form-rate-label">60.00</span>)
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Detal Dólares ($) *</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold">$</span>
+                                <input type="number" step="0.01" min="0" id="prod-price-usd" required placeholder="0.00" class="w-full pl-8 pr-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-bold text-navy-deep focus:outline-none focus:ring-2 focus:ring-brand-cyan">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Detal Bolívares (Bs.) *</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xs">Bs.</span>
+                                <input type="number" step="0.01" min="0" id="prod-price-bs" required placeholder="0.00" class="w-full pl-9 pr-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-bold text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Stock Disponible *</label>
+                            <input type="number" min="0" id="prod-stock" required value="10" class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-bold focus:outline-none focus:ring-2 focus:ring-brand-cyan">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Precios al Mayor -->
+                <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-amber-900 uppercase tracking-wider"><i class="fa-solid fa-tags mr-1 text-brand-magenta"></i> Precios al Mayor y Mínimo</span>
+                        <button type="button" onclick="autoCalcWholesaleBs()" class="text-xs font-bold text-navy-deep bg-white border border-amber-300 hover:bg-amber-100 px-3 py-1 rounded-lg transition-all">
+                            <i class="fa-solid fa-calculator mr-1"></i> Calcular Bs. Mayor
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-amber-900 mb-1">Mayor Dólares ($)</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold">$</span>
+                                <input type="number" step="0.01" min="0" id="prod-wholesale-usd" placeholder="0.00" class="w-full pl-8 pr-3 py-2.5 bg-white border border-amber-300 rounded-xl text-sm font-bold text-navy-deep focus:outline-none focus:ring-2 focus:ring-brand-magenta">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-amber-900 mb-1">Mayor Bolívares (Bs.)</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xs">Bs.</span>
+                                <input type="number" step="0.01" min="0" id="prod-wholesale-bs" placeholder="0.00" class="w-full pl-9 pr-3 py-2.5 bg-white border border-amber-300 rounded-xl text-sm font-bold text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-amber-900 mb-1">A partir de (und.)</label>
+                            <input type="number" min="2" id="prod-wholesale-min" placeholder="Ej: 6" value="6" class="w-full px-3 py-2.5 bg-white border border-amber-300 rounded-xl text-sm font-bold focus:outline-none focus:ring-2 focus:ring-brand-magenta">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Descripción y Características *</label>
+                    <textarea id="prod-desc" rows="3" required placeholder="Material, medidas, técnica, presentación, incluye diseño..." class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:bg-white"></textarea>
+                </div>
+
+                <!-- Subida de Foto (Dispositivo o URL) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider">Foto del Producto (Subir o URL)</label>
+                        <input type="file" id="prod-image-file" accept="image/*" onchange="handleImageFileUpload(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brand-cyan file:text-navy-deep hover:file:brightness-110 cursor-pointer">
+                        <input type="url" id="prod-image" oninput="previewFormImage()" placeholder="O pega una URL: https://..." class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:bg-white">
+                        <div id="form-image-preview" class="hidden relative w-full h-28 rounded-xl border border-slate-200 overflow-hidden bg-slate-100">
+                            <img id="form-image-preview-img" src="" alt="Vista previa" class="w-full h-full object-cover">
+                            <button type="button" onclick="clearFormImage()" class="absolute top-2 right-2 bg-navy-deep/80 text-white w-6 h-6 rounded-full text-xs flex items-center justify-center hover:bg-brand-magenta" title="Quitar foto">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Icono Rápido (Si no hay foto)</label>
+                        <select id="prod-icon" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:bg-white">
+                            <option value="fa-mug-hot">Taza / Mug</option>
+                            <option value="fa-shirt">Camisa / Textil</option>
+                            <option value="fa-temperature-high">Plancha / Prensa</option>
+                            <option value="fa-fill-drip">Tinta / Papel</option>
+                            <option value="fa-bottle-water">Termo / Botella</option>
+                            <option value="fa-tree">Madera / MDF</option>
+                            <option value="fa-gem">Acrílico / Cristal</option>
+                            <option value="fa-wine-glass">Vaso Térmico</option>
+                            <option value="fa-key">Llavero / Placa</option>
+                            <option value="fa-box-open">Otro Producto</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+                    <button type="button" onclick="closeProductModal()" class="px-5 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition-colors">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-navy-mid hover:bg-navy-light shadow-md transition-all">
+                        <i class="fa-solid fa-floppy-disk mr-1.5 text-brand-cyan"></i> Guardar Producto
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: CONFIRMACIÓN GENÉRICA (ADMIN) ==================== -->
+    <div id="confirm-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-navy-deep/75 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 text-center">
+            <div class="w-14 h-14 mx-auto rounded-full bg-pink-100 text-brand-magenta flex items-center justify-center text-2xl mb-3">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 id="confirm-title" class="font-display font-black text-lg text-navy-deep">¿Confirmar acción?</h3>
+            <p id="confirm-text" class="text-sm text-slate-500 mt-1">Esta acción no se puede deshacer.</p>
+            <div class="flex items-center gap-3 mt-6">
+                <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">
+                    Cancelar
+                </button>
+                <button id="confirm-action-btn" class="flex-1 py-2.5 rounded-xl text-sm font-bold bg-brand-magenta text-white hover:brightness-110 shadow">
+                    Confirmar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== DRAWER: CARRITO DE COMPRAS ==================== -->
+    <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 z-50 bg-navy-deep/60 backdrop-blur-sm hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-navy-mid text-white">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-cart-shopping text-brand-yellow text-lg"></i>
+                <h3 class="font-display font-extrabold text-lg">Tu Carrito</h3>
+            </div>
+            <button onclick="toggleCart(false)" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-white/80 hover:text-white">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+        <div id="cart-footer" class="border-t border-slate-200 bg-slate-50 p-4 space-y-3 max-h-[60vh] overflow-y-auto">
+            <!-- Totales y Ahorro -->
+            <div class="space-y-1 bg-white p-3 rounded-xl border border-slate-200">
+                <div class="flex items-center justify-between text-xs text-slate-500">
+                    <span>Subtotal (Detal)</span>
+                    <span id="cart-subtotal-usd" class="font-semibold">$0.00</span>
+                </div>
+                <div id="cart-savings-row" class="hidden flex items-center justify-between text-xs font-bold text-brand-magenta">
+                    <span><i class="fa-solid fa-piggy-bank mr-1"></i> Ahorro al Mayor</span>
+                    <span id="cart-savings-text">-$0.00</span>
+                </div>
+                <div class="flex items-center justify-between text-sm text-navy-deep pt-1 border-t border-slate-100">
+                    <span class="font-bold">Total Dólares</span>
+                    <span id="cart-total-usd" class="font-display font-black text-xl">$0.00</span>
+                </div>
+                <div class="flex items-center justify-between text-sm text-emerald-700">
+                    <span class="font-semibold">Total Bolívares</span>
+                    <span id="cart-total-bs" class="font-bold text-base">Bs. 0.00</span>
+                </div>
+            </div>
+
+            <!-- Checkout Form -> WhatsApp -->
+            <form id="checkout-form" onsubmit="processCheckout(event)" class="space-y-2.5">
+                <p class="text-xs font-bold uppercase tracking-wider text-navy-deep">Datos para tu pedido</p>
+
+                <input type="text" id="chk-name" required placeholder="Nombre y Apellido *" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan">
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Ubicación / Entrega *</label>
+                    <select id="chk-location" required class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan">
+                        <option value="Los Dos Caminos">Los Dos Caminos (Entrega personal)</option>
+                        <option value="La California">La California (Entrega personal)</option>
+                        <option value="El Llanito">El Llanito (Entrega personal)</option>
+                        <option value="Delivery con costo adicional">Delivery con costo adicional</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Moneda de Pago *</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="flex items-center justify-center gap-2 p-2 rounded-xl border border-slate-300 bg-white cursor-pointer has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50 text-xs font-bold">
+                            <input type="radio" name="chk-currency" value="Bolívares (Bs.)" checked class="accent-emerald-600">
+                            <span>Bolívares (Bs.)</span>
+                        </label>
+                        <label class="flex items-center justify-center gap-2 p-2 rounded-xl border border-slate-300 bg-white cursor-pointer has-[:checked]:border-brand-cyan has-[:checked]:bg-cyan-50 text-xs font-bold">
+                            <input type="radio" name="chk-currency" value="Dólares ($)" class="accent-sky-600">
+                            <span>Dólares ($)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Aviso de WhatsApp -->
+                <div class="flex items-start gap-2 p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-[11px] text-amber-950 leading-snug">
+                    <i class="fa-brands fa-whatsapp text-emerald-600 text-base mt-0.5 flex-shrink-0"></i>
+                    <span><strong>Importante:</strong> Al continuar serás redirigido a WhatsApp. Recuerda presionar <strong>Enviar</strong> en el mensaje prellenado para confirmar tu pedido.</span>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Finalizar Pedido por WhatsApp
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== FOOTER (NAVY) ==================== -->
+    <footer class="bg-navy-deep text-slate-300 border-t border-white/10 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-2.5">
+                <span class="font-display font-black text-white text-base tracking-tight">SUBL<span class="text-brand-cyan">iTiENDA</span></span>
+                <span class="text-slate-400">&copy; 2026 &bull; Sublimación y Grabado Láser</span>
+            </div>
+            <p class="text-slate-400 text-center sm:text-right">
+                WhatsApp: <span class="text-brand-cyan font-bold">0424-2139640</span> &bull; Mayor y Detal &bull; Precios en $ y Bs.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let cloudReady = false;
+
+        function setSyncBadge(status, text) {
+            const badge = document.getElementById('cloud-sync-badge');
+            const dot = document.getElementById('cloud-sync-dot');
+            const label = document.getElementById('cloud-sync-text');
+            if (!badge || !dot || !label) return;
+            label.textContent = text;
+            if (status === 'online') {
+                badge.className = 'inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200';
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+            } else if (status === 'syncing') {
+                badge.className = 'inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200';
+                dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full text-xs font-bold bg-pink-50 text-brand-magenta border border-pink-200';
+                dot.className = 'w-2 h-2 rounded-full bg-brand-magenta';
+            }
+        }
+
+        function getSettingsDocRef() {
+            return doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'main');
+        }
+        function getProductsColRef() {
+            return collection(db, 'artifacts', appId, 'public', 'data', 'products');
+        }
+        function getProductDocRef(id) {
+            return doc(db, 'artifacts', appId, 'public', 'data', 'products', String(id));
+        }
+        function getOrdersColRef() {
+            return collection(db, 'artifacts', appId, 'public', 'data', 'orders');
+        }
+        function getOrderDocRef(id) {
+            return doc(db, 'artifacts', appId, 'public', 'data', 'orders', String(id));
+        }
+
+        async function initFirebaseSync() {
+            if (!firebaseConfig) {
+                setSyncBadge('offline', 'Modo local (sin configuración de nube)');
+                return;
+            }
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                if (!currentUser) return;
+                cloudReady = true;
+                setSyncBadge('online', 'En línea / Sincronizado');
+
+                // Realtime Settings listener (rate, brandLogo, adminPin)
+                onSnapshot(getSettingsDocRef(), (snap) => {
+                    if (snap.exists()) {
+                        const data = snap.data();
+                        if (typeof data.rate === 'number' && data.rate > 0) {
+                            state.rate = data.rate;
+                            updateRateUI();
+                        }
+                        if (typeof data.brandLogo === 'string') {
+                            state.brandLogo = data.brandLogo;
+                            applyBrandLogoUI();
+                        }
+                        if (typeof data.adminPin === 'string' && data.adminPin.length >= 4) {
+                            state.adminPin = data.adminPin;
+                        }
+                    } else {
+                        setDoc(getSettingsDocRef(), {
+                            rate: state.rate,
+                            brandLogo: state.brandLogo || '',
+                            adminPin: state.adminPin || '2026'
+                        }).catch(() => {});
+                    }
+                }, (err) => {
+                    console.error('Error settings snapshot:', err);
+                    setSyncBadge('offline', 'Error de sincronización');
+                });
+
+                // Realtime Products listener
+                onSnapshot(getProductsColRef(), (snapshot) => {
+                    if (snapshot.empty) {
+                        // Seed default products once if cloud catalog is empty
+                        DEFAULT_PRODUCTS.forEach(p => {
+                            setDoc(getProductDocRef(p.id), p).catch(() => {});
+                        });
+                        return;
+                    }
+                    const items = [];
+                    snapshot.forEach(d => items.push({ id: d.id, ...d.data() }));
+                    state.products = items;
+                    renderCategoryPills();
+                    renderStore();
+                    updateCartUI();
+                    if (state.isAdminAuthenticated) renderAdmin();
+                    setSyncBadge('online', 'En línea / Sincronizado');
+                }, (err) => {
+                    console.error('Error products snapshot:', err);
+                    setSyncBadge('offline', 'Error al leer productos');
+                });
+
+                // Realtime Orders listener
+                onSnapshot(getOrdersColRef(), (snapshot) => {
+                    const ordersList = [];
+                    snapshot.forEach(d => ordersList.push({ id: d.id, ...d.data() }));
+                    ordersList.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    state.orders = ordersList;
+                    if (state.isAdminAuthenticated) renderAdmin();
+                }, (err) => {
+                    console.error('Error orders snapshot:', err);
+                });
+
+            } catch (err) {
+                console.error('Firebase init error:', err);
+                setSyncBadge('offline', 'Sin conexión a la nube');
+            }
+        }
+
+        async function syncSettingsToCloud(partial) {
+            if (!cloudReady || !currentUser) return;
+            try {
+                setSyncBadge('syncing', 'Sincronizando...');
+                await setDoc(getSettingsDocRef(), partial, { merge: true });
+                setSyncBadge('online', 'En línea / Sincronizado');
+            } catch (err) {
+                console.error('Error saving settings:', err);
+                setSyncBadge('offline', 'Error al guardar en la nube');
+            }
+        }
+
+        async function syncProductToCloud(product) {
+            if (!cloudReady || !currentUser) return;
+            try {
+                setSyncBadge('syncing', 'Sincronizando...');
+                await setDoc(getProductDocRef(product.id), product);
+                setSyncBadge('online', 'En línea / Sincronizado');
+            } catch (err) {
+                console.error('Error saving product:', err);
+                setSyncBadge('offline', 'Error al guardar producto');
+            }
+        }
+
+        async function deleteProductFromCloud(id) {
+            if (!cloudReady || !currentUser) return;
+            try {
+                setSyncBadge('syncing', 'Sincronizando...');
+                await deleteDoc(getProductDocRef(id));
+                setSyncBadge('online', 'En línea / Sincronizado');
+            } catch (err) {
+                console.error('Error deleting product:', err);
+                setSyncBadge('offline', 'Error al eliminar producto');
+            }
+        }
+
+        async function syncOrderToCloud(order) {
+            if (!cloudReady || !currentUser) return;
+            try {
+                setSyncBadge('syncing', 'Sincronizando...');
+                await setDoc(getOrderDocRef(order.id), order);
+                setSyncBadge('online', 'En línea / Sincronizado');
+            } catch (err) {
+                console.error('Error saving order:', err);
+                setSyncBadge('offline', 'Error al guardar pedido');
+            }
+        }
+
+        async function deleteOrderFromCloud(id) {
+            if (!cloudReady || !currentUser) return;
+            try {
+                setSyncBadge('syncing', 'Sincronizando...');
+                await deleteDoc(getOrderDocRef(id));
+                setSyncBadge('online', 'En línea / Sincronizado');
+            } catch (err) {
+                console.error('Error deleting order:', err);
+                setSyncBadge('offline', 'Error al eliminar venta');
+            }
+        }
+
+        // Expose functions used by inline HTML handlers (required for type="module")
+        window.switchView = (...args) => switchView(...args);
+        window.lockAdminSession = (...args) => lockAdminSession(...args);
+        window.toggleCart = (...args) => toggleCart(...args);
+        window.selectSection = (...args) => selectSection(...args);
+        window.selectCategory = (...args) => selectCategory(...args);
+        window.renderStore = (...args) => renderStore(...args);
+        window.resetFilters = (...args) => resetFilters(...args);
+        window.copyClientLink = (...args) => copyClientLink(...args);
+        window.openProductModal = (...args) => openProductModal(...args);
+        window.closeProductModal = (...args) => closeProductModal(...args);
+        window.exportBackupJson = (...args) => exportBackupJson(...args);
+        window.importBackupJson = (...args) => importBackupJson(...args);
+        window.requestResetDemoData = (...args) => requestResetDemoData(...args);
+        window.saveExchangeRate = (...args) => saveExchangeRate(...args);
+        window.resetBrandLogo = (...args) => resetBrandLogo(...args);
+        window.handleBrandLogoUpload = (...args) => handleBrandLogoUpload(...args);
+        window.saveAdminPin = (...args) => saveAdminPin(...args);
+        window.switchAdminTab = (...args) => switchAdminTab(...args);
+        window.renderAdminProducts = (...args) => renderAdminProducts(...args);
+        window.requestClearAllOrders = (...args) => requestClearAllOrders(...args);
+        window.submitAdminLogin = (...args) => submitAdminLogin(...args);
+        window.closeAdminLoginModal = (...args) => closeAdminLoginModal(...args);
+        window.closeProductDetail = (...args) => closeProductDetail(...args);
+        window.changeDetailQty = (...args) => changeDetailQty(...args);
+        window.saveProduct = (...args) => saveProduct(...args);
+        window.updateFormCategories = (...args) => updateFormCategories(...args);
+        window.autoCalcBs = (...args) => autoCalcBs(...args);
+        window.autoCalcWholesaleBs = (...args) => autoCalcWholesaleBs(...args);
+        window.handleImageFileUpload = (...args) => handleImageFileUpload(...args);
+        window.previewFormImage = (...args) => previewFormImage(...args);
+        window.clearFormImage = (...args) => clearFormImage(...args);
+        window.closeConfirmModal = (...args) => closeConfirmModal(...args);
+        window.processCheckout = (...args) => processCheckout(...args);
+        window.openProductDetail = (...args) => openProductDetail(...args);
+        window.addToCart = (...args) => addToCart(...args);
+        window.updateCartItemQty = (...args) => updateCartItemQty(...args);
+        window.removeFromCart = (...args) => removeFromCart(...args);
+        window.requestDeleteProduct = (...args) => requestDeleteProduct(...args);
+        window.updateOrderStatus = (...args) => updateOrderStatus(...args);
+        window.requestDeleteOrder = (...args) => requestDeleteOrder(...args);
+
+        const STORAGE_KEYS = {
+            PRODUCTS: 'sublitienda_products_v4',
+            ORDERS: 'sublitienda_orders_v4',
+            RATE: 'sublitienda_rate_v4',
+            CART: 'sublitienda_cart_v4',
+            LOGO: 'sublitienda_brand_logo_v4',
+            PIN: 'sublitienda_admin_pin_v4'
+        };
+
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 'sub-1',
+                name: 'Taza Blanca AAA 11oz Sublimable',
+                section: 'sublimacion',
+                category: 'Tazas y Termos',
+                priceUsd: 5.00,
+                priceBs: 300.00,
+                wholesaleUsd: 3.80,
+                wholesaleBs: 228.00,
+                wholesaleMin: 6,
+                stock: 48,
+                icon: 'fa-mug-hot',
+                image: '',
+                desc: 'Taza de cerámica importada calidad AAA con polímero brillante uniforme. Ideal para sublimación HD a todo color. Disponible al mayor y detal.'
+            },
+            {
+                id: 'sub-2',
+                name: 'Camisa Sublimable Microperforada Dry-Fit',
+                section: 'sublimacion',
+                category: 'Textiles',
+                priceUsd: 11.50,
+                priceBs: 690.00,
+                wholesaleUsd: 9.00,
+                wholesaleBs: 540.00,
+                wholesaleMin: 6,
+                stock: 32,
+                icon: 'fa-shirt',
+                image: '',
+                desc: 'Franela blanca 100% poliéster de secado rápido. Tacto suave que permite estampados nítidos, vibrantes y duraderos. Tallas S a XL.'
+            },
+            {
+                id: 'sub-3',
+                name: 'Cinta Térmica + Pack Insumos Sublimación',
+                section: 'sublimacion',
+                category: 'Planchas e Insumos',
+                priceUsd: 8.00,
+                priceBs: 480.00,
+                wholesaleUsd: 6.50,
+                wholesaleBs: 390.00,
+                wholesaleMin: 4,
+                stock: 25,
+                icon: 'fa-temperature-high',
+                image: '',
+                desc: 'Rollo de cinta térmica resistente a altas temperaturas sin dejar residuos, acompañado de almohadilla protectora teflón para planchas térmicas.'
+            },
+            {
+                id: 'sub-4',
+                name: 'Resma Papel Sublimación A4 + Kit Tintas CMYK',
+                section: 'sublimacion',
+                category: 'Papel y Tintas',
+                priceUsd: 24.00,
+                priceBs: 1440.00,
+                wholesaleUsd: 19.50,
+                wholesaleBs: 1170.00,
+                wholesaleMin: 3,
+                stock: 18,
+                icon: 'fa-fill-drip',
+                image: '',
+                desc: '100 hojas de papel de secado instantáneo de alta transferencia más 4 botellas de tinta de sublimación CMYK (Cian, Magenta, Amarillo y Negro).'
+            },
+            {
+                id: 'las-1',
+                name: 'Tabla de Madera Curada / MDF para Grabado',
+                section: 'laser',
+                category: 'Madera y MDF',
+                priceUsd: 16.00,
+                priceBs: 960.00,
+                wholesaleUsd: 12.50,
+                wholesaleBs: 750.00,
+                wholesaleMin: 4,
+                stock: 15,
+                icon: 'fa-tree',
+                image: '',
+                desc: 'Tabla rústica de madera curada de 35x25 cm lista para grabado láser profundo de nombres, fechas o logotipos. Acabado liso profesional.'
+            },
+            {
+                id: 'las-2',
+                name: 'Lámina Acrílico Cristal 6mm con Base',
+                section: 'laser',
+                category: 'Acrílicos',
+                priceUsd: 20.00,
+                priceBs: 1200.00,
+                wholesaleUsd: 16.00,
+                wholesaleBs: 960.00,
+                wholesaleMin: 5,
+                stock: 14,
+                icon: 'fa-gem',
+                image: '',
+                desc: 'Placa de acrílico transparente de corte láser de alta precisión ideal para reconocimientos, trofeos, letreros LED y exhibidores.'
+            },
+            {
+                id: 'las-3',
+                name: 'Termo Metálico Tipo Yeti 20oz (Láser)',
+                section: 'laser',
+                category: 'Termos Metálicos',
+                priceUsd: 15.00,
+                priceBs: 900.00,
+                wholesaleUsd: 12.00,
+                wholesaleBs: 720.00,
+                wholesaleMin: 6,
+                stock: 22,
+                icon: 'fa-wine-glass',
+                image: '',
+                desc: 'Vaso térmico de acero inoxidable doble pared con recubrimiento mate ideal para grabar con láser y descubrir el acabado metálico brillante.'
+            },
+            {
+                id: 'las-4',
+                name: 'Pack x10 Llaveros y Placas Corporativas',
+                section: 'laser',
+                category: 'Llaveros y Placas',
+                priceUsd: 12.00,
+                priceBs: 720.00,
+                wholesaleUsd: 9.50,
+                wholesaleBs: 570.00,
+                wholesaleMin: 5,
+                stock: 40,
+                icon: 'fa-key',
+                image: '',
+                desc: 'Set de 10 llaveros personalizables en MDF laminado o cuero sintético con argolla metálica reforzada. Perfectos para recuerdos y marcas.'
+            }
+        ];
+
+        let state = {
+            products: [],
+            orders: [],
+            rate: 60.00,
+            cart: [],
+            brandLogo: '',
+            adminPin: '2026',
+            isAdminAuthenticated: false,
+            activeView: 'store',
+            selectedSection: 'all',
+            selectedCategory: 'all',
+            detailProductId: null,
+            confirmCallback: null,
+            uploadedImageData: ''
+        };
+
+        function initApp() {
+            const savedRate = localStorage.getItem(STORAGE_KEYS.RATE);
+            state.rate = savedRate ? parseFloat(savedRate) : 60.00;
+
+            const savedProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+            if (savedProducts) {
+                state.products = JSON.parse(savedProducts);
+            } else {
+                state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+                saveProductsToStorage();
+            }
+
+            const savedOrders = localStorage.getItem(STORAGE_KEYS.ORDERS);
+            state.orders = savedOrders ? JSON.parse(savedOrders) : [];
+
+            const savedCart = localStorage.getItem(STORAGE_KEYS.CART);
+            state.cart = savedCart ? JSON.parse(savedCart) : [];
+
+            state.brandLogo = localStorage.getItem(STORAGE_KEYS.LOGO) || '';
+            state.adminPin = localStorage.getItem(STORAGE_KEYS.PIN) || '2026';
+
+            applyBrandLogoUI();
+            updateRateUI();
+            renderCategoryPills();
+            renderStore();
+            updateCartUI();
+            renderAdmin();
+            checkAdminTrigger();
+            initFirebaseSync();
+
+            window.addEventListener('hashchange', checkAdminTrigger);
+            document.addEventListener('keydown', (e) => {
+                if (e.ctrlKey && e.altKey && (e.key === 'a' || e.key === 'A')) {
+                    e.preventDefault();
+                    triggerAdminAccess();
+                }
+            });
+        }
+
+        function saveProductsToStorage() { localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products)); }
+        function saveOrdersToStorage() { localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(state.orders)); }
+        function saveCartToStorage() { localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart)); }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-navy-mid border border-brand-cyan text-white',
+                info: 'bg-navy-light border border-white/20 text-white',
+                warning: 'bg-brand-yellow text-navy-deep',
+                danger: 'bg-brand-magenta text-white'
+            };
+            const icons = {
+                success: 'fa-check-circle text-brand-cyan',
+                info: 'fa-info-circle text-brand-yellow',
+                warning: 'fa-triangle-exclamation',
+                danger: 'fa-trash'
+            };
+            toast.className = `toast-enter pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-xl text-sm font-bold ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function formatUsd(val) { return `$${Number(val || 0).toFixed(2)}`; }
+        function formatBs(val) { return `Bs. ${Number(val || 0).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`; }
+
+        function getSavingsInfo(p) {
+            if (!p.wholesaleUsd || p.wholesaleUsd <= 0 || p.wholesaleUsd >= p.priceUsd || !p.wholesaleMin) {
+                return null;
+            }
+            const diffUsd = p.priceUsd - p.wholesaleUsd;
+            const diffBs = p.priceBs - (p.wholesaleBs || p.wholesaleUsd * state.rate);
+            const pct = Math.round((diffUsd / p.priceUsd) * 100);
+            return { diffUsd, diffBs, pct };
+        }
+
+        // ==================== STRICT ADMIN ACCESS & BRAND LOGO ====================
+        function checkAdminTrigger() {
+            const params = new URLSearchParams(window.location.search);
+            const wantsAdmin = window.location.hash === '#admin' || params.get('admin') === '1';
+            if (wantsAdmin) {
+                triggerAdminAccess();
+            }
+        }
+
+        function triggerAdminAccess() {
+            if (state.isAdminAuthenticated) {
+                switchView('admin');
+                return;
+            }
+            const modal = document.getElementById('admin-login-modal');
+            document.getElementById('admin-login-pin').value = '';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('admin-login-pin').focus(), 80);
+        }
+
+        function closeAdminLoginModal() {
+            const modal = document.getElementById('admin-login-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitAdminLogin(e) {
+            e.preventDefault();
+            const pin = document.getElementById('admin-login-pin').value.trim();
+            if (pin === state.adminPin) {
+                state.isAdminAuthenticated = true;
+                closeAdminLoginModal();
+                document.getElementById('admin-header-nav').classList.remove('hidden');
+                document.getElementById('admin-header-nav').classList.add('flex');
+                switchView('admin');
+                showToast('Sesión administrativa iniciada.', 'success');
+            } else {
+                showToast('PIN incorrecto.', 'danger');
+            }
+        }
+
+        function lockAdminSession() {
+            state.isAdminAuthenticated = false;
+            document.getElementById('admin-header-nav').classList.add('hidden');
+            document.getElementById('admin-header-nav').classList.remove('flex');
+            if (window.location.hash === '#admin') {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+            switchView('store');
+            showToast('Sesión administrativa cerrada.', 'info');
+        }
+
+        function saveAdminPin() {
+            const pin = document.getElementById('admin-new-pin').value.trim();
+            if (pin.length < 4) {
+                showToast('El PIN debe tener al menos 4 caracteres.', 'warning');
+                return;
+            }
+            state.adminPin = pin;
+            localStorage.setItem(STORAGE_KEYS.PIN, pin);
+            syncSettingsToCloud({ adminPin: pin });
+            document.getElementById('admin-new-pin').value = '';
+            showToast('PIN administrativo actualizado.', 'success');
+        }
+
+        function getClientOnlyUrl() {
+            const url = new URL(window.location.href);
+            url.searchParams.delete('admin');
+            url.hash = '';
+            return url.toString();
+        }
+
+        function copyClientLink() {
+            const clientUrl = getClientOnlyUrl();
+            const ta = document.createElement('textarea');
+            ta.value = clientUrl;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Enlace solo para clientes copiado.', 'success');
+            } catch (_) {
+                showToast(clientUrl, 'info');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function handleBrandLogoUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                state.brandLogo = ev.target.result;
+                localStorage.setItem(STORAGE_KEYS.LOGO, state.brandLogo);
+                syncSettingsToCloud({ brandLogo: state.brandLogo });
+                applyBrandLogoUI();
+                showToast('Logo/afiche actualizado para la tienda.', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetBrandLogo() {
+            state.brandLogo = '';
+            localStorage.removeItem(STORAGE_KEYS.LOGO);
+            syncSettingsToCloud({ brandLogo: '' });
+            document.getElementById('admin-logo-file').value = '';
+            applyBrandLogoUI();
+            showToast('Logo SVG original restaurado.', 'info');
+        }
+
+        function applyBrandLogoUI() {
+            const headerImg = document.getElementById('header-brand-img');
+            const headerSvg = document.getElementById('header-brand-svg');
+            const heroWrap = document.getElementById('hero-custom-logo-wrap');
+            const heroImg = document.getElementById('hero-custom-logo-img');
+            const heroDefault = document.getElementById('hero-default-logo-wrap');
+            const adminPreview = document.getElementById('admin-logo-preview');
+            const adminPlaceholder = document.getElementById('admin-logo-placeholder');
+
+            if (state.brandLogo) {
+                headerImg.src = state.brandLogo;
+                headerImg.classList.remove('hidden');
+                headerSvg.classList.add('hidden');
+
+                heroImg.src = state.brandLogo;
+                heroWrap.classList.remove('hidden');
+                heroDefault.classList.add('hidden');
+
+                adminPreview.src = state.brandLogo;
+                adminPreview.classList.remove('hidden');
+                adminPlaceholder.classList.add('hidden');
+            } else {
+                headerImg.classList.add('hidden');
+                headerSvg.classList.remove('hidden');
+
+                heroWrap.classList.add('hidden');
+                heroDefault.classList.remove('hidden');
+
+                adminPreview.classList.add('hidden');
+                adminPlaceholder.classList.remove('hidden');
+            }
+        }
+
+        function switchView(view) {
+            if (view === 'admin' && !state.isAdminAuthenticated) {
+                triggerAdminAccess();
+                return;
+            }
+            state.activeView = view;
+            const storeView = document.getElementById('store-view');
+            const adminView = document.getElementById('admin-view');
+            const storeBtn = document.getElementById('nav-store-btn');
+            const adminBtn = document.getElementById('nav-admin-btn');
+
+            if (view === 'store') {
+                storeView.classList.remove('hidden');
+                adminView.classList.add('hidden');
+                storeBtn.className = 'flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-brand-cyan text-navy-deep shadow-md';
+                adminBtn.className = 'flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-white/80 hover:text-white hover:bg-white/10';
+                renderStore();
+            } else {
+                storeView.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                adminBtn.className = 'flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-brand-yellow text-navy-deep shadow-md';
+                storeBtn.className = 'flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-white/80 hover:text-white hover:bg-white/10';
+                renderAdmin();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateRateUI() {
+            document.getElementById('header-rate').textContent = state.rate.toFixed(2);
+            document.getElementById('mobile-rate').textContent = state.rate.toFixed(2);
+            document.getElementById('admin-rate-input').value = state.rate.toFixed(2);
+            document.getElementById('form-rate-label').textContent = state.rate.toFixed(2);
+        }
+
+        // ==================== CONFIRM MODAL ====================
+        function openConfirmModal(title, text, callback) {
+            state.confirmCallback = callback;
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-text').textContent = text;
+            document.getElementById('confirm-action-btn').onclick = () => {
+                const cb = state.confirmCallback;
+                closeConfirmModal();
+                if (typeof cb === 'function') cb();
+            };
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            state.confirmCallback = null;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ==================== STORE LOGIC ====================
+        function selectSection(sec, scrollToCatalog = false) {
+            state.selectedSection = sec;
+            state.selectedCategory = 'all';
+
+            if (sec === 'all') {
+                document.getElementById('sec-all').className = 'sec-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold transition-all bg-navy-mid text-white shadow-sm';
+                document.getElementById('sec-sublimacion').className = 'sec-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold transition-all bg-cyan-50 text-cyan-800 hover:bg-cyan-100 border border-cyan-200';
+                document.getElementById('sec-laser').className = 'sec-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold transition-all bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-300';
+            } else if (sec === 'sublimacion') {
+                document.getElementById('sec-all').className = 'sec-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200';
+                document.getElementById('sec-sublimacion').className = 'sec-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold transition-all bg-brand-cyan text-navy-deep shadow-sm ring-2 ring-offset-1 ring-brand-cyan';
+                document.getElementById('sec-laser').className = 'sec-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold transition-all bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-300';
+            } else {
+                document.getElementById('sec-all').className = 'sec-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200';
+                document.getElementById('sec-sublimacion').className = 'sec-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold transition-all bg-cyan-50 text-cyan-800 hover:bg-cyan-100 border border-cyan-200';
+                document.getElementById('sec-laser').className = 'sec-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold transition-all bg-brand-yellow text-navy-deep shadow-sm ring-2 ring-offset-1 ring-brand-yellow';
+            }
+
+            renderCategoryPills();
+            renderStore();
+
+            if (scrollToCatalog) {
+                document.getElementById('catalogo-section').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function renderCategoryPills() {
+            const container = document.getElementById('category-pills');
+            const filteredBySection = state.selectedSection === 'all'
+                ? state.products
+                : state.products.filter(p => p.section === state.selectedSection);
+
+            const categories = ['all', ...new Set(filteredBySection.map(p => p.category))];
+
+            container.innerHTML = categories.map(cat => {
+                const isActive = state.selectedCategory === cat;
+                const label = cat === 'all' ? 'Todas' : cat;
+                const activeClass = isActive
+                    ? 'bg-navy-mid text-white shadow-sm'
+                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200';
+                return `<button onclick="selectCategory('${cat.replace(/'/g, "\\'")}')" class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${activeClass}">${label}</button>`;
+            }).join('');
+        }
+
+        function selectCategory(cat) {
+            state.selectedCategory = cat;
+            renderCategoryPills();
+            renderStore();
+        }
+
+        function resetFilters() {
+            document.getElementById('store-search').value = '';
+            selectSection('all');
+        }
+
+        function renderStore() {
+            const search = (document.getElementById('store-search').value || '').toLowerCase().trim();
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('store-empty-state');
+            const countLabel = document.getElementById('products-count-label');
+
+            const filtered = state.products.filter(p => {
+                const matchSection = state.selectedSection === 'all' || p.section === state.selectedSection;
+                const matchCategory = state.selectedCategory === 'all' || p.category === state.selectedCategory;
+                const matchSearch = !search || p.name.toLowerCase().includes(search) || p.desc.toLowerCase().includes(search) || p.category.toLowerCase().includes(search);
+                return matchSection && matchCategory && matchSearch;
+            });
+
+            countLabel.textContent = `Mostrando ${filtered.length} producto${filtered.length === 1 ? '' : 's'}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(p => {
+                const isSubli = p.section === 'sublimacion';
+                const badgeClass = isSubli ? 'bg-brand-cyan text-navy-deep' : 'bg-brand-yellow text-navy-deep';
+                const badgeText = isSubli ? 'Sublimación' : 'Grabado Láser';
+                const iconBg = isSubli
+                    ? 'bg-gradient-to-br from-cyan-50 via-white to-pink-50 text-brand-cyan border border-cyan-100'
+                    : 'bg-gradient-to-br from-amber-50 via-white to-slate-100 text-navy-mid border border-amber-200/70';
+
+                const sav = getSavingsInfo(p);
+                const wholesaleBlock = sav ? `
+                    <div class="mt-2.5 px-2.5 py-2 rounded-xl bg-amber-50 border border-amber-200/90 text-[11px]">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="font-bold text-amber-900">Mayor: ${formatUsd(p.wholesaleUsd)}</span>
+                            <span class="bg-brand-magenta text-white font-black px-1.5 py-0.5 rounded-md text-[10px]">-${sav.pct}%</span>
+                        </div>
+                        <p class="text-emerald-700 font-semibold">${formatBs(p.wholesaleBs)} &bull; desde ${p.wholesaleMin} und.</p>
+                        <p class="text-amber-800 font-bold mt-0.5">Ahorras ${formatUsd(sav.diffUsd)} c/u (${formatBs(sav.diffBs)})</p>
+                    </div>
+                ` : '';
+
+                const mediaHtml = p.image
+                    ? `<img src="${p.image}" alt="${p.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-44 object-cover rounded-xl">
+                       <div class="hidden w-full h-44 rounded-xl ${iconBg} items-center justify-center text-5xl"><i class="fa-solid ${p.icon || 'fa-box-open'}"></i></div>`
+                    : `<div class="w-full h-44 rounded-xl ${iconBg} flex items-center justify-center text-5xl group-hover:scale-105 transition-transform duration-300"><i class="fa-solid ${p.icon || 'fa-box-open'}"></i></div>`;
+
+                return `
+                    <article class="card-hover bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col h-full group">
+                        <div class="relative p-3 pb-0 cursor-pointer" onclick="openProductDetail('${p.id}')">
+                            <div class="overflow-hidden rounded-xl">${mediaHtml}</div>
+                            <span class="absolute top-5 left-5 ${badgeClass} text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">
+                                ${badgeText}
+                            </span>
+                        </div>
+                        <div class="p-4 flex flex-col flex-1">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">${p.category}</span>
+                            <h3 onclick="openProductDetail('${p.id}')" class="cursor-pointer font-display font-bold text-navy-deep text-base leading-snug mt-0.5 line-clamp-2 hover:text-brand-cyan transition-colors">
+                                ${p.name}
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-1 line-clamp-2 flex-1">${p.desc}</p>
+
+                            ${wholesaleBlock}
+
+                            <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                                <div>
+                                    <p class="text-[10px] font-bold uppercase text-slate-400 leading-none">Detal</p>
+                                    <p class="font-display font-black text-xl text-navy-deep leading-tight">${formatUsd(p.priceUsd)}</p>
+                                    <p class="text-xs font-bold text-emerald-700">${formatBs(p.priceBs)}</p>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <button onclick="openProductDetail('${p.id}')" class="flex items-center justify-center w-9 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-deep transition-colors" title="Ver detalles">
+                                        <i class="fa-solid fa-eye text-sm"></i>
+                                    </button>
+                                    <button onclick="addToCart('${p.id}', 1)" class="flex items-center justify-center w-10 h-10 rounded-xl bg-navy-mid hover:bg-brand-magenta text-white shadow-sm transition-colors active:scale-95" title="Agregar al carrito">
+                                        <i class="fa-solid fa-cart-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function openProductDetail(id) {
+            const p = state.products.find(x => x.id === id);
+            if (!p) return;
+            state.detailProductId = id;
+
+            const isSubli = p.section === 'sublimacion';
+            document.getElementById('detail-title').textContent = p.name;
+            document.getElementById('detail-category').textContent = p.category;
+            document.getElementById('detail-price-usd').textContent = formatUsd(p.priceUsd);
+            document.getElementById('detail-price-bs').textContent = formatBs(p.priceBs);
+            document.getElementById('detail-desc').textContent = p.desc;
+            document.getElementById('detail-stock').textContent = p.stock;
+            document.getElementById('detail-qty').value = 1;
+
+            const wsBox = document.getElementById('detail-wholesale-box');
+            const sav = getSavingsInfo(p);
+            if (sav) {
+                wsBox.classList.remove('hidden');
+                document.getElementById('detail-wholesale-usd').textContent = formatUsd(p.wholesaleUsd);
+                document.getElementById('detail-wholesale-bs').textContent = formatBs(p.wholesaleBs);
+                document.getElementById('detail-wholesale-save-badge').textContent = `Ahorras ${sav.pct}%`;
+                document.getElementById('detail-wholesale-min').textContent = `A partir de ${p.wholesaleMin} unidades · Ahorras ${formatUsd(sav.diffUsd)} (${formatBs(sav.diffBs)}) por cada una.`;
+            } else {
+                wsBox.classList.add('hidden');
+            }
+
+            const badge = document.getElementById('detail-section-badge');
+            badge.textContent = isSubli ? 'Sublimación' : 'Grabado Láser';
+            badge.className = `absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-black shadow-sm text-navy-deep ${isSubli ? 'bg-brand-cyan' : 'bg-brand-yellow'}`;
+
+            const imgEl = document.getElementById('detail-img');
+            const fallbackEl = document.getElementById('detail-icon-fallback');
+            if (p.image) {
+                imgEl.src = p.image;
+                imgEl.classList.remove('hidden');
+                fallbackEl.classList.add('hidden');
+            } else {
+                imgEl.classList.add('hidden');
+                fallbackEl.classList.remove('hidden');
+                fallbackEl.className = `w-32 h-32 rounded-3xl flex items-center justify-center text-6xl shadow-inner ${isSubli ? 'bg-gradient-to-br from-cyan-100 to-pink-100 text-brand-cyan' : 'bg-gradient-to-br from-amber-100 to-slate-200 text-navy-mid'}`;
+                fallbackEl.innerHTML = `<i class="fa-solid ${p.icon || 'fa-box-open'}"></i>`;
+            }
+
+            document.getElementById('detail-add-btn').onclick = () => {
+                const qty = parseInt(document.getElementById('detail-qty').value) || 1;
+                addToCart(p.id, qty);
+                closeProductDetail();
+            };
+
+            const modal = document.getElementById('product-detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductDetail() {
+            const modal = document.getElementById('product-detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function changeDetailQty(delta) {
+            const input = document.getElementById('detail-qty');
+            input.value = Math.max(1, (parseInt(input.value) || 1) + delta);
+        }
+
+        // ==================== CART LOGIC ====================
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-backdrop');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                backdrop.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        function addToCart(productId, qty = 1) {
+            const prod = state.products.find(p => p.id === productId);
+            if (!prod) return;
+
+            const existing = state.cart.find(item => item.productId === productId);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                state.cart.push({ productId, qty });
+            }
+
+            saveCartToStorage();
+            updateCartUI();
+            showToast(`"${prod.name}" agregado al carrito`, 'success');
+        }
+
+        function updateCartItemQty(productId, delta) {
+            const item = state.cart.find(i => i.productId === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                state.cart = state.cart.filter(i => i.productId !== productId);
+            }
+            saveCartToStorage();
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            state.cart = state.cart.filter(i => i.productId !== productId);
+            saveCartToStorage();
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+            const badge = document.getElementById('cart-badge');
+
+            const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
+            badge.textContent = totalItems;
+
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-slate-400">
+                        <i class="fa-solid fa-basket-shopping text-5xl mb-3 opacity-40"></i>
+                        <p class="font-bold text-navy-deep">Tu carrito está vacío</p>
+                        <p class="text-xs mt-1">Explora nuestros suministros de Sublimación y Grabado Láser.</p>
+                    </div>`;
+                footer.classList.add('hidden');
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            let subtotalUsd = 0;
+            let totalUsd = 0;
+            let totalBs = 0;
+
+            container.innerHTML = state.cart.map(item => {
+                const p = state.products.find(x => x.id === item.productId);
+                if (!p) return '';
+
+                const sav = getSavingsInfo(p);
+                const isWholesale = sav && item.qty >= p.wholesaleMin;
+                const unitUsd = isWholesale ? p.wholesaleUsd : p.priceUsd;
+                const unitBs = isWholesale ? p.wholesaleBs : p.priceBs;
+
+                const lineRetailUsd = p.priceUsd * item.qty;
+                const lineUsd = unitUsd * item.qty;
+                const lineBs = unitBs * item.qty;
+
+                subtotalUsd += lineRetailUsd;
+                totalUsd += lineUsd;
+                totalBs += lineBs;
+
+                const wholesaleHint = sav
+                    ? (isWholesale
+                        ? `<span class="inline-block text-[10px] font-black bg-brand-magenta text-white px-2 py-0.5 rounded-full mt-1">¡Mayor aplicado! (-${sav.pct}%)</span>`
+                        : `<span class="inline-block text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full mt-1">Faltan ${p.wholesaleMin - item.qty} para mayor</span>`)
+                    : '';
+
+                return `
+                    <div class="flex items-start gap-3 bg-slate-50 border border-slate-200 rounded-2xl p-3">
+                        <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-lg flex-shrink-0 ${p.section === 'sublimacion' ? 'text-brand-cyan' : 'text-amber-600'}">
+                            ${p.image ? `<img src="${p.image}" class="w-full h-full object-cover rounded-xl">` : `<i class="fa-solid ${p.icon || 'fa-box'}"></i>`}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-sm font-bold text-navy-deep truncate">${p.name}</h4>
+                            <p class="text-xs font-semibold text-slate-600">${formatUsd(unitUsd)} c/u <span class="text-emerald-700">(${formatBs(unitBs)})</span></p>
+                            ${wholesaleHint}
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateCartItemQty('${p.id}', -1)" class="w-6 h-6 rounded-lg bg-white border border-slate-300 text-xs font-bold hover:bg-slate-100">-</button>
+                                <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                                <button onclick="updateCartItemQty('${p.id}', 1)" class="w-6 h-6 rounded-lg bg-white border border-slate-300 text-xs font-bold hover:bg-slate-100">+</button>
+                            </div>
+                        </div>
+                        <div class="text-right flex flex-col items-end justify-between">
+                            <button onclick="removeFromCart('${p.id}')" class="text-slate-400 hover:text-brand-magenta text-xs p-1">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                            <div class="mt-2">
+                                <p class="text-sm font-black text-navy-deep">${formatUsd(lineUsd)}</p>
+                                <p class="text-[11px] font-bold text-emerald-700">${formatBs(lineBs)}</p>
+                            </div>
+                        </div>
+                    </div>`;
+            }).join('');
+
+            const totalSavingsUsd = subtotalUsd - totalUsd;
+            const savingsRow = document.getElementById('cart-savings-row');
+            if (totalSavingsUsd > 0.01) {
+                savingsRow.classList.remove('hidden');
+                savingsRow.classList.add('flex');
+                document.getElementById('cart-savings-text').textContent = `-${formatUsd(totalSavingsUsd)}`;
+            } else {
+                savingsRow.classList.add('hidden');
+                savingsRow.classList.remove('flex');
+            }
+
+            document.getElementById('cart-subtotal-usd').textContent = formatUsd(subtotalUsd);
+            document.getElementById('cart-total-usd').textContent = formatUsd(totalUsd);
+            document.getElementById('cart-total-bs').textContent = formatBs(totalBs);
+        }
+
+        function processCheckout(e) {
+            e.preventDefault();
+            if (state.cart.length === 0) return;
+
+            const customerName = document.getElementById('chk-name').value.trim();
+            const location = document.getElementById('chk-location').value;
+            const currencyEl = document.querySelector('input[name="chk-currency"]:checked');
+            const currency = currencyEl ? currencyEl.value : 'Bolívares (Bs.)';
+
+            let subtotalUsd = 0;
+            let totalUsd = 0;
+            let totalBs = 0;
+            const orderItems = [];
+            const waLines = [];
+
+            state.cart.forEach(item => {
+                const p = state.products.find(x => x.id === item.productId);
+                if (p) {
+                    const sav = getSavingsInfo(p);
+                    const isWholesale = sav && item.qty >= p.wholesaleMin;
+                    const unitUsd = isWholesale ? p.wholesaleUsd : p.priceUsd;
+                    const unitBs = isWholesale ? p.wholesaleBs : p.priceBs;
+
+                    subtotalUsd += p.priceUsd * item.qty;
+                    totalUsd += unitUsd * item.qty;
+                    totalBs += unitBs * item.qty;
+
+                    const tag = isWholesale ? ' [MAYOR]' : ' [DETAL]';
+                    orderItems.push(`${item.qty}x ${p.name}${tag}`);
+                    waLines.push(`• ${item.qty}x ${p.name}${tag} - ${formatUsd(unitUsd * item.qty)} / ${formatBs(unitBs * item.qty)}`);
+                    p.stock = Math.max(0, p.stock - item.qty);
+                }
+            });
+
+            const savingsUsd = subtotalUsd - totalUsd;
+            const orderId = 'SUB-' + Math.floor(1000 + Math.random() * 9000);
+
+            const newOrder = {
+                id: orderId,
+                createdAt: Date.now(),
+                date: new Date().toLocaleString('es-VE', { dateStyle: 'short', timeStyle: 'short' }),
+                customerName,
+                location,
+                currency,
+                items: orderItems,
+                totalUsd,
+                totalBs,
+                status: 'Pendiente'
+            };
+
+            state.orders.unshift(newOrder);
+            state.cart = [];
+
+            saveProductsToStorage();
+            saveOrdersToStorage();
+            saveCartToStorage();
+            syncOrderToCloud(newOrder);
+            state.products.forEach(p => syncProductToCloud(p));
+
+            const msgParts = [
+                `*Nuevo Pedido SubliTienda (${orderId})*`,
+                ``,
+                `*Cliente:* ${customerName}`,
+                `*Entrega:* ${location}`,
+                `*Moneda de pago:* ${currency}`,
+                ``,
+                `*Productos:*`,
+                ...waLines,
+                ``
+            ];
+            if (savingsUsd > 0.01) {
+                msgParts.push(`*Ahorro al mayor:* -${formatUsd(savingsUsd)}`);
+            }
+            msgParts.push(`*Total $:* ${formatUsd(totalUsd)}`);
+            msgParts.push(`*Total Bs.:* ${formatBs(totalBs)}`);
+            msgParts.push(``, `Gracias, quedo atento para concretar el pago.`);
+
+            const waNumber = '584242139640';
+            const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(msgParts.join('\n'))}`;
+
+            document.getElementById('checkout-form').reset();
+            updateCartUI();
+            renderStore();
+            renderAdmin();
+            toggleCart(false);
+
+            showToast(`Pedido ${orderId} creado. Abriendo WhatsApp...`, 'success');
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // ==================== ADMIN LOGIC ====================
+        function renderAdmin() {
+            const salesUsd = state.orders.reduce((s, o) => s + o.totalUsd, 0);
+            const salesBs = state.orders.reduce((s, o) => s + o.totalBs, 0);
+            document.getElementById('kpi-sales-usd').textContent = formatUsd(salesUsd);
+            document.getElementById('kpi-sales-bs').textContent = formatBs(salesBs);
+            document.getElementById('kpi-orders-count').textContent = state.orders.length;
+            document.getElementById('kpi-products-count').textContent = state.products.length;
+
+            renderAdminProducts();
+            renderAdminOrders();
+        }
+
+        function switchAdminTab(tab) {
+            const pTab = document.getElementById('admin-products-tab');
+            const oTab = document.getElementById('admin-orders-tab');
+            const pBtn = document.getElementById('tab-products-btn');
+            const oBtn = document.getElementById('tab-orders-btn');
+
+            if (tab === 'products') {
+                pTab.classList.remove('hidden');
+                oTab.classList.add('hidden');
+                pBtn.className = 'px-5 py-2.5 text-sm font-bold rounded-t-xl border-b-2 border-brand-cyan text-navy-deep bg-white';
+                oBtn.className = 'px-5 py-2.5 text-sm font-bold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-navy-deep';
+            } else {
+                oTab.classList.remove('hidden');
+                pTab.classList.add('hidden');
+                oBtn.className = 'px-5 py-2.5 text-sm font-bold rounded-t-xl border-b-2 border-brand-magenta text-navy-deep bg-white';
+                pBtn.className = 'px-5 py-2.5 text-sm font-bold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-navy-deep';
+            }
+        }
+
+        function saveExchangeRate(recalcAll = false) {
+            const val = parseFloat(document.getElementById('admin-rate-input').value);
+            if (!val || val <= 0) {
+                showToast('Ingresa una tasa de cambio válida.', 'warning');
+                return;
+            }
+            state.rate = val;
+            localStorage.setItem(STORAGE_KEYS.RATE, String(state.rate));
+            syncSettingsToCloud({ rate: state.rate });
+            updateRateUI();
+
+            if (recalcAll) {
+                state.products.forEach(p => {
+                    p.priceBs = Number((p.priceUsd * state.rate).toFixed(2));
+                    if (p.wholesaleUsd) {
+                        p.wholesaleBs = Number((p.wholesaleUsd * state.rate).toFixed(2));
+                    }
+                    syncProductToCloud(p);
+                });
+                saveProductsToStorage();
+                renderStore();
+                renderAdminProducts();
+                showToast(`Tasa actualizada (${val.toFixed(2)} Bs./$) y precios en Bs. recalculados.`, 'success');
+            } else {
+                showToast(`Tasa guardada: 1 $ = ${val.toFixed(2)} Bs.`, 'info');
+            }
+        }
+
+        function renderAdminProducts() {
+            const search = (document.getElementById('admin-product-search').value || '').toLowerCase().trim();
+            const tbody = document.getElementById('admin-products-tbody');
+
+            const filtered = state.products.filter(p =>
+                !search || p.name.toLowerCase().includes(search) || p.category.toLowerCase().includes(search)
+            );
+
+            tbody.innerHTML = filtered.map(p => {
+                const isSubli = p.section === 'sublimacion';
+                return `
+                    <tr class="hover:bg-slate-50 transition-colors">
+                        <td class="py-3 px-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg overflow-hidden flex items-center justify-center text-lg flex-shrink-0 ${isSubli ? 'bg-cyan-50 text-brand-cyan' : 'bg-amber-50 text-amber-600'}">
+                                    ${p.image ? `<img src="${p.image}" class="w-full h-full object-cover">` : `<i class="fa-solid ${p.icon || 'fa-box'}"></i>`}
+                                </div>
+                                <div>
+                                    <p class="font-bold text-navy-deep">${p.name}</p>
+                                    <p class="text-xs text-slate-400 truncate max-w-[200px]">${p.desc}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-3 px-4">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-black text-navy-deep ${isSubli ? 'bg-brand-cyan/30' : 'bg-brand-yellow/40'}">
+                                ${isSubli ? 'Sublimación' : 'Grabado Láser'}
+                            </span>
+                            <p class="text-xs text-slate-500 mt-0.5 font-medium">${p.category}</p>
+                        </td>
+                        <td class="py-3 px-4 text-right whitespace-nowrap">
+                            <p class="font-black text-navy-deep">${formatUsd(p.priceUsd)}</p>
+                            <p class="text-xs font-bold text-emerald-700">${formatBs(p.priceBs)}</p>
+                        </td>
+                        <td class="py-3 px-4 text-right whitespace-nowrap">
+                            ${p.wholesaleUsd ? `<p class="font-black text-amber-800">${formatUsd(p.wholesaleUsd)} <span class="text-[10px] font-bold text-slate-400">(≥${p.wholesaleMin})</span></p><p class="text-xs font-bold text-emerald-700">${formatBs(p.wholesaleBs)}</p>` : '<span class="text-xs text-slate-400">N/A</span>'}
+                        </td>
+                        <td class="py-3 px-4 text-center">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${p.stock > 5 ? 'bg-slate-100 text-slate-700' : 'bg-pink-100 text-brand-magenta'}">
+                                ${p.stock}
+                            </span>
+                        </td>
+                        <td class="py-3 px-4 text-right whitespace-nowrap">
+                            <button onclick="openProductModal('${p.id}')" class="p-2 rounded-lg text-brand-cyan hover:bg-cyan-50 transition-colors" title="Editar producto">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                            <button onclick="requestDeleteProduct('${p.id}')" class="p-2 rounded-lg text-brand-magenta hover:bg-pink-50 transition-colors" title="Eliminar producto">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>`;
+            }).join('');
+        }
+
+        function updateFormCategories() {
+            const sec = document.getElementById('prod-section').value;
+            const dl = document.getElementById('category-suggestions');
+            const suggestions = sec === 'sublimacion'
+                ? ['Tazas y Termos', 'Textiles', 'Planchas e Insumos', 'Papel y Tintas']
+                : ['Madera y MDF', 'Acrílicos', 'Termos Metálicos', 'Llaveros y Placas'];
+            dl.innerHTML = suggestions.map(s => `<option value="${s}">`).join('');
+        }
+
+        function autoCalcBs() {
+            const usd = parseFloat(document.getElementById('prod-price-usd').value) || 0;
+            document.getElementById('prod-price-bs').value = (usd * state.rate).toFixed(2);
+        }
+
+        function autoCalcWholesaleBs() {
+            const usd = parseFloat(document.getElementById('prod-wholesale-usd').value) || 0;
+            document.getElementById('prod-wholesale-bs').value = (usd * state.rate).toFixed(2);
+        }
+
+        function handleImageFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                state.uploadedImageData = e.target.result;
+                document.getElementById('prod-image').value = '';
+                const wrap = document.getElementById('form-image-preview');
+                const img = document.getElementById('form-image-preview-img');
+                img.src = state.uploadedImageData;
+                wrap.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function previewFormImage() {
+            const url = document.getElementById('prod-image').value.trim();
+            const wrap = document.getElementById('form-image-preview');
+            const img = document.getElementById('form-image-preview-img');
+            if (url) {
+                state.uploadedImageData = '';
+                img.src = url;
+                wrap.classList.remove('hidden');
+            } else if (!state.uploadedImageData) {
+                wrap.classList.add('hidden');
+            }
+        }
+
+        function clearFormImage() {
+            state.uploadedImageData = '';
+            document.getElementById('prod-image').value = '';
+            document.getElementById('prod-image-file').value = '';
+            document.getElementById('form-image-preview').classList.add('hidden');
+        }
+
+        function openProductModal(id = null) {
+            const modal = document.getElementById('product-form-modal');
+            const title = document.getElementById('form-modal-title');
+            document.getElementById('product-form').reset();
+            state.uploadedImageData = '';
+
+            if (id) {
+                const p = state.products.find(x => x.id === id);
+                if (!p) return;
+                title.textContent = 'Editar Producto';
+                document.getElementById('prod-id').value = p.id;
+                document.getElementById('prod-name').value = p.name;
+                document.getElementById('prod-section').value = p.section;
+                document.getElementById('prod-category').value = p.category;
+                document.getElementById('prod-price-usd').value = p.priceUsd;
+                document.getElementById('prod-price-bs').value = p.priceBs;
+                document.getElementById('prod-wholesale-usd').value = p.wholesaleUsd || '';
+                document.getElementById('prod-wholesale-bs').value = p.wholesaleBs || '';
+                document.getElementById('prod-wholesale-min').value = p.wholesaleMin || 6;
+                document.getElementById('prod-stock').value = p.stock;
+                document.getElementById('prod-desc').value = p.desc;
+                document.getElementById('prod-icon').value = p.icon || 'fa-box-open';
+
+                if (p.image) {
+                    if (p.image.startsWith('data:')) {
+                        state.uploadedImageData = p.image;
+                        document.getElementById('form-image-preview-img').src = p.image;
+                        document.getElementById('form-image-preview').classList.remove('hidden');
+                    } else {
+                        document.getElementById('prod-image').value = p.image;
+                        previewFormImage();
+                    }
+                } else {
+                    document.getElementById('form-image-preview').classList.add('hidden');
+                }
+            } else {
+                title.textContent = 'Agregar Nuevo Producto';
+                document.getElementById('prod-id').value = '';
+                document.getElementById('prod-stock').value = 10;
+                document.getElementById('prod-wholesale-min').value = 6;
+                document.getElementById('form-image-preview').classList.add('hidden');
+            }
+
+            updateFormCategories();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-form-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveProduct(e) {
+            e.preventDefault();
+            const id = document.getElementById('prod-id').value;
+            const urlImg = document.getElementById('prod-image').value.trim();
+            const finalImg = state.uploadedImageData || urlImg || '';
+
+            const wholesaleUsd = parseFloat(document.getElementById('prod-wholesale-usd').value) || 0;
+            const wholesaleBs = parseFloat(document.getElementById('prod-wholesale-bs').value) || (wholesaleUsd * state.rate);
+            const wholesaleMin = parseInt(document.getElementById('prod-wholesale-min').value) || 6;
+
+            const productData = {
+                id: id || ('prod-' + Date.now()),
+                name: document.getElementById('prod-name').value.trim(),
+                section: document.getElementById('prod-section').value,
+                category: document.getElementById('prod-category').value.trim(),
+                priceUsd: parseFloat(document.getElementById('prod-price-usd').value) || 0,
+                priceBs: parseFloat(document.getElementById('prod-price-bs').value) || 0,
+                wholesaleUsd,
+                wholesaleBs: Number(wholesaleBs.toFixed(2)),
+                wholesaleMin,
+                stock: parseInt(document.getElementById('prod-stock').value) || 0,
+                desc: document.getElementById('prod-desc').value.trim(),
+                image: finalImg,
+                icon: document.getElementById('prod-icon').value
+            };
+
+            if (id) {
+                const idx = state.products.findIndex(p => p.id === id);
+                if (idx !== -1) state.products[idx] = productData;
+                showToast('Producto actualizado correctamente.', 'success');
+            } else {
+                state.products.unshift(productData);
+                showToast('Nuevo producto agregado al catálogo.', 'success');
+            }
+
+            saveProductsToStorage();
+            syncProductToCloud(productData);
+            renderCategoryPills();
+            renderStore();
+            renderAdmin();
+            closeProductModal();
+        }
+
+        function requestDeleteProduct(id) {
+            const p = state.products.find(x => x.id === id);
+            if (!p) return;
+            openConfirmModal(
+                '¿Eliminar producto?',
+                `Se eliminará "${p.name}" del catálogo de la tienda.`,
+                () => {
+                    state.products = state.products.filter(x => x.id !== id);
+                    state.cart = state.cart.filter(c => c.productId !== id);
+                    saveProductsToStorage();
+                    saveCartToStorage();
+                    deleteProductFromCloud(id);
+                    updateCartUI();
+                    renderCategoryPills();
+                    renderStore();
+                    renderAdmin();
+                    showToast(`"${p.name}" eliminado.`, 'danger');
+                }
+            );
+        }
+
+        // ==================== SALES MANAGEMENT & DELETION ====================
+        function renderAdminOrders() {
+            const tbody = document.getElementById('admin-orders-tbody');
+            const container = document.getElementById('admin-orders-container');
+            const empty = document.getElementById('admin-orders-empty');
+            const clearAllBtn = document.getElementById('clear-all-orders-btn');
+
+            if (state.orders.length === 0) {
+                container.classList.add('hidden');
+                empty.classList.remove('hidden');
+                clearAllBtn.classList.add('hidden');
+                return;
+            }
+
+            container.classList.remove('hidden');
+            empty.classList.add('hidden');
+            clearAllBtn.classList.remove('hidden');
+
+            tbody.innerHTML = state.orders.map(o => {
+                const statusColors = {
+                    'Pendiente': 'bg-amber-100 text-amber-900 border-amber-300',
+                    'Pagado': 'bg-cyan-100 text-cyan-900 border-cyan-300',
+                    'Enviado': 'bg-indigo-100 text-indigo-900 border-indigo-300',
+                    'Entregado': 'bg-emerald-100 text-emerald-900 border-emerald-300'
+                };
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-3 px-4">
+                            <p class="font-bold text-navy-deep">${o.id}</p>
+                            <p class="text-[11px] text-slate-400">${o.date}</p>
+                        </td>
+                        <td class="py-3 px-4">
+                            <p class="font-semibold text-navy-deep">${o.customerName}</p>
+                            <p class="text-xs text-slate-500"><i class="fa-solid fa-location-dot text-brand-magenta mr-1"></i>${o.location}</p>
+                        </td>
+                        <td class="py-3 px-4 text-xs text-slate-600 max-w-xs">${o.items.join('<br>')}</td>
+                        <td class="py-3 px-4 text-xs font-bold text-navy-light">${o.currency}</td>
+                        <td class="py-3 px-4 text-right whitespace-nowrap">
+                            <p class="font-black text-navy-deep">${formatUsd(o.totalUsd)}</p>
+                            <p class="text-xs font-bold text-emerald-700">${formatBs(o.totalBs)}</p>
+                        </td>
+                        <td class="py-3 px-4 text-center">
+                            <select onchange="updateOrderStatus('${o.id}', this.value)" class="text-xs font-bold px-2.5 py-1.5 rounded-lg border focus:outline-none ${statusColors[o.status] || statusColors['Pendiente']}">
+                                <option value="Pendiente" ${o.status === 'Pendiente' ? 'selected' : ''}>Pendiente</option>
+                                <option value="Pagado" ${o.status === 'Pagado' ? 'selected' : ''}>Pagado</option>
+                                <option value="Enviado" ${o.status === 'Enviado' ? 'selected' : ''}>Enviado</option>
+                                <option value="Entregado" ${o.status === 'Entregado' ? 'selected' : ''}>Entregado</option>
+                            </select>
+                        </td>
+                        <td class="py-3 px-4 text-right">
+                            <button onclick="requestDeleteOrder('${o.id}')" class="p-2 rounded-lg text-brand-magenta hover:bg-pink-50 transition-colors" title="Eliminar venta">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>`;
+            }).join('');
+        }
+
+        function updateOrderStatus(orderId, newStatus) {
+            const order = state.orders.find(o => o.id === orderId);
+            if (!order) return;
+            order.status = newStatus;
+            saveOrdersToStorage();
+            syncOrderToCloud(order);
+            renderAdminOrders();
+            showToast(`Pedido ${orderId} actualizado a "${newStatus}"`, 'info');
+        }
+
+        function requestDeleteOrder(orderId) {
+            openConfirmModal(
+                '¿Eliminar venta?',
+                `Se eliminará el registro del pedido ${orderId} del historial.`,
+                () => {
+                    state.orders = state.orders.filter(o => o.id !== orderId);
+                    saveOrdersToStorage();
+                    deleteOrderFromCloud(orderId);
+                    renderAdmin();
+                    showToast(`Venta ${orderId} eliminada.`, 'danger');
+                }
+            );
+        }
+
+        function requestClearAllOrders() {
+            openConfirmModal(
+                '¿Vaciar historial de ventas?',
+                'Se eliminarán todas las ventas registradas en la nube.',
+                () => {
+                    const idsToDelete = state.orders.map(o => o.id);
+                    state.orders = [];
+                    saveOrdersToStorage();
+                    idsToDelete.forEach(id => deleteOrderFromCloud(id));
+                    renderAdmin();
+                    showToast('Historial de ventas vaciado.', 'danger');
+                }
+            );
+        }
+
+        // ==================== JSON BACKUP & RESTORE ====================
+        function exportBackupJson() {
+            const payload = {
+                exportedAt: new Date().toISOString(),
+                rate: state.rate,
+                brandLogo: state.brandLogo,
+                products: state.products,
+                orders: state.orders
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `sublitienda-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Respaldo JSON exportado.', 'success');
+        }
+
+        function importBackupJson(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const data = JSON.parse(ev.target.result);
+                    if (Array.isArray(data.products)) {
+                        state.products = data.products;
+                        saveProductsToStorage();
+                    }
+                    if (Array.isArray(data.orders)) {
+                        state.orders = data.orders;
+                        saveOrdersToStorage();
+                    }
+                    if (typeof data.rate === 'number' && data.rate > 0) {
+                        state.rate = data.rate;
+                        localStorage.setItem(STORAGE_KEYS.RATE, String(state.rate));
+                    }
+                    if (typeof data.brandLogo === 'string') {
+                        state.brandLogo = data.brandLogo;
+                        if (state.brandLogo) localStorage.setItem(STORAGE_KEYS.LOGO, state.brandLogo);
+                        else localStorage.removeItem(STORAGE_KEYS.LOGO);
+                    }
+                    applyBrandLogoUI();
+                    updateRateUI();
+                    renderCategoryPills();
+                    renderStore();
+                    renderAdmin();
+                    showToast('Respaldo JSON importado correctamente.', 'success');
+                } catch (_) {
+                    showToast('Archivo JSON inválido.', 'danger');
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        }
+
+        function requestResetDemoData() {
+            openConfirmModal(
+                '¿Restablecer datos de ejemplo?',
+                'Se restaurarán los 8 productos iniciales y la tasa de 60.00 Bs./$.',
+                () => {
+                    state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+                    state.rate = 60.00;
+                    saveProductsToStorage();
+                    localStorage.setItem(STORAGE_KEYS.RATE, '60');
+                    updateRateUI();
+                    renderCategoryPills();
+                    renderStore();
+                    renderAdmin();
+                    showToast('Datos de ejemplo restaurados.', 'info');
+                }
+            );
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
